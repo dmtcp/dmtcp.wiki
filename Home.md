@@ -1,0 +1,164 @@
+[TO BE UPDATED]
+
+Git-svn cheat sheet for DMTCP developers. Please feel free to modify as needed.
+
+##### Table of Contents  
+
+[One time initialization] (#init)
+
+[Basic workflow] (#basic-workflow)
+
+[Managing local branches] (#local-branches)
+
+[Playing with local commits] (#rebase-commits)
+
+[Maintaining dmtcp fork] (#fork-repo)
+
+
+<a name="init"/>
+### One time initialization:
+
+1. Prepare ~/.gitconfig:
+
+        git config --global user.name "YOUR NAME"
+        git config --global user.name "YOU@EMAIL.COM"
+
+1. Download the dmtcp tarball:
+
+        wget www.ccs.neu.edu/~kapil/dmtcp-git.tar.bz2
+        tar xjvf dmtcp-git.tar.bz2
+        cd dmtcp-git
+        sed -i -e's/karya/<YOUR_SF_USERNAME>/' .git/config
+        git svn rebase
+ 
+<a name="basic-workflow"/>
+### Basic workflow:
+1. Local commits:
+
+        git branch # Check your current branch
+        # Make some local changes
+        hack; hack; hack;
+        git status # Check status of your current work tree
+        git add <file1> <dir1> ... # stage files or dirs for commit
+        git commit # commit the changes locally.
+        # repeat
+        hack; hack; hack;
+        git add .
+        git commit
+
+1. Push your changes to sourceforge svn:
+ 
+        # make sure you do not have any uncommitted changes
+        git status
+        # Now get the latest changes from svn.
+        git svn rebase
+        # resolve conflicts, if any.
+        # Do a dry run for svn commit (the "dcommit" is not a typo :-)).
+        git svn dcommit -n
+        # Once satisfied, perform the commit:
+        git svn dcommit # The changes will be committed to the SF svn.
+ 
+1. Resolving conflicts: 
+    During `git svn rebase`, there might be some conflicts. In such situations,
+    git svn will give you an error message. To resolve the conflict, do the
+    following:
+
+        # List the conflicting files:
+        git status # will list the conflicting files as "both modified"
+        # manually edit the files:
+        vi <filename>
+        ...
+        git add <filename> ...
+        git rebase --continue
+
+<a name="local-branches"/>
+### Working with local branches:
+
+1. List branches
+
+        git branch # Lists local branches
+        git branch -a # Also lists remote branches
+
+1. Create a local branch and immediately switch to it:
+
+        git checkout -b <newbranch>
+        # repeat "hack; git add; git commit"
+        git svn rebase # get svn updates
+        git svn dcommit # commit changes to svn
+
+1. To switch to a different branch:
+
+        # If there are any unstaged changes, they will be moved to the new branch.
+        git checkout <branchname>
+
+1. Moving commits between branches
+
+        # find the commit from the <otherbranch> that you want to move to your
+        # current branch        
+        git log <otherbranch>
+        # Now cherry-pick the commit
+        git cherry-pick <commit-sha-from-otherbranch>
+        git log # You should now see the commit.
+
+<a name="rebase-commits"/>
+### Playing with commits:
+
+1. Reorder commits in your local branch:
+
+        git rebase -i HEAD~10
+
+    This will open an editor with last 10 commits. Each commit is represented
+    by its sha hash and the short commit message.
+
+    1. To delete a commit, just delete the corresponding line.
+    2. To reorder commits, reorder the corresponding lines.
+
+2. Merging several commits into a single commit:
+
+    1. Execute `git rebase -i HEAD~10` to open the editor.
+    
+    1. Reorder the commits so that the commits to be merged are contiguous.
+
+    1. From the second commit onwards, replace the "pick" keyword with "squash". 
+
+    1. Save and exit the editor.
+
+    1. A new editor window will open with squashed commit messages from the various commits.
+
+    1. Update the commit message as needed. Save and exit the editor.
+
+    1. Confirm with `git log`.
+    
+<a name="fork-repo"/>
+### Maintaining dmtcp fork on github to push your private branches:
+
+Sometimes, it is useful to push you local branches to github to make it more accessible. Here is a list of steps, that I use:
+
+1. Create a fork of dmtcp/dmtcp: go to https://github.com/dmtcp/dmtcp and click on "Fork" on top right. (See [https://help.github.com/articles/fork-a-repo](https://help.github.com/articles/fork-a-repo) for more info)
+
+1. Add this forked repo as a remote in your local dmtcp-git:
+
+        # Add a new remote
+        git remote add <remotename> https://github.com/<ur-github-username>/<ur-dmtcp-fork>
+
+1. Push changes to your private repo from your local branch:
+
+        # Here <remotename> is the same as you chose in when adding a new remote.
+        # If <branchname> does not exist on remote, it will be created. You can always use master for the default branch.
+        git push <remotename> <branchname>
+
+1. Update your github fork:
+
+        # First update your local branch
+        git checkout <local>
+        git svn rebase
+        # Now push changes to github fork
+        git push <remotename> <branchname>
+
+1. Pushing your changes to svn:
+
+        # Update local branch:
+        git svn rebase
+        # Now push changes to svn. Don't forget to do a dry run first:
+        git svn dcommit -n
+        git svn dcommit
