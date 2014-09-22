@@ -1,6 +1,4 @@
-[TO BE UPDATED]
-
-Git-svn cheat sheet for DMTCP developers. Please feel free to modify as needed.
+Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 ##### Table of Contents  
 
@@ -18,19 +16,23 @@ Git-svn cheat sheet for DMTCP developers. Please feel free to modify as needed.
 <a name="init"/>
 ### One time initialization:
 
-1. Prepare ~/.gitconfig:
+1. Create github account:
 
-        git config --global user.name "YOUR NAME"
-        git config --global user.name "YOU@EMAIL.COM"
+    1. Follow the steps listed at https://help.github.com/articles/set-up-git.
 
-1. Download the dmtcp tarball:
+    1. If you plan to push changes directly to the github repository, have yourself added as a developer to the dmtcp project.
 
-        wget www.ccs.neu.edu/~kapil/dmtcp-git.tar.bz2
-        tar xjvf dmtcp-git.tar.bz2
-        cd dmtcp-git
-        sed -i -e's/karya/<YOUR_SF_USERNAME>/' .git/config
-        git svn rebase
- 
+    1. Alternatively, create a private fork of the dmtcp repository in your github account and push changes to your private fork. You can then create a pull request to merge your changes into the dmtcp repository.  See https://help.github.com/articles/using-pull-requests for getting started with pull requests.
+
+1. Clone the repository to get the source code:
+
+        git clone git@github.com:dmtcp/dmtcp.git
+
+  To clone your private repository, use the following command:
+
+        git clone git@github.com:<GITHUB-USER-NAME>/dmtcp.git
+    
+
 <a name="basic-workflow"/>
 ### Basic workflow:
 1. Local commits:
@@ -46,21 +48,23 @@ Git-svn cheat sheet for DMTCP developers. Please feel free to modify as needed.
         git add .
         git commit
 
-1. Push your changes to sourceforge svn:
+1. Push your changes to github repository:
  
         # make sure you do not have any uncommitted changes
         git status
         # Now get the latest changes from svn.
-        git svn rebase
+        git pull --rebase origin master
         # resolve conflicts, if any.
-        # Do a dry run for svn commit (the "dcommit" is not a typo :-)).
-        git svn dcommit -n
-        # Once satisfied, perform the commit:
-        git svn dcommit # The changes will be committed to the SF svn.
+        # Now push changes to your "origin"
+        git push origin master
+
+    1. If you cloned the dmtcp repository and you have commit writes, "git push" will push your changes into the repository.
+
+    1. If you clones your private fork of dmtcp repository, this will push the changes to your private fork.  At this poing you can create a pull request on github.com. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
  
 1. Resolving conflicts: 
-    During `git svn rebase`, there might be some conflicts. In such situations,
-    git svn will give you an error message. To resolve the conflict, do the
+    During `git pull --rebase`, there might be some conflicts. In such situations,
+    git will give you an error message. To resolve the conflict, do the
     following:
 
         # List the conflicting files:
@@ -130,7 +134,7 @@ Git-svn cheat sheet for DMTCP developers. Please feel free to modify as needed.
     1. Confirm with `git log`.
     
 <a name="fork-repo"/>
-### Maintaining dmtcp fork on github to push your private branches:
+### Maintaining your private dmtcp fork on github with your private branches:
 
 Sometimes, it is useful to push you local branches to github to make it more accessible. Here is a list of steps, that I use:
 
@@ -151,14 +155,6 @@ Sometimes, it is useful to push you local branches to github to make it more acc
 
         # First update your local branch
         git checkout <local>
-        git svn rebase
+        git pull --rebase
         # Now push changes to github fork
         git push <remotename> <branchname>
-
-1. Pushing your changes to svn:
-
-        # Update local branch:
-        git svn rebase
-        # Now push changes to svn. Don't forget to do a dry run first:
-        git svn dcommit -n
-        git svn dcommit
