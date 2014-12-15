@@ -166,4 +166,5 @@ If you have checkout a readonly version from github and have some local commits 
 
         git remote set-url origin git@github.com:dmtcp/dmtcp.git
         git fetch origin
-        # From this point onwards you can push to the new origin (assuming you have rw permissions).
+        # From this point onwards you can push to the new origin
+        # (assuming you have rw permissions).
