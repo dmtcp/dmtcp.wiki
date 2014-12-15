@@ -158,3 +158,12 @@ Sometimes, it is useful to push you local branches to github to make it more acc
         git pull --rebase
         # Now push changes to github fork
         git push <remotename> <branchname>
+
+<a name="fork-repo"/>
+### Moving from a readonly to read-write repository:
+
+If you have checkout a readonly version from github and have some local commits that you need to push to github, you need to do the following:
+
+        git remote set-url origin git@github.com:dmtcp/dmtcp.git
+        git fetch origin
+        # From this point onwards you can push to the new origin (assuming you have rw permissions).
