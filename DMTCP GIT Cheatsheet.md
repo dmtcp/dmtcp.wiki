@@ -80,6 +80,8 @@ _NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branc
         git add <filename> ...
         git rebase --continue
 
+_NOTE:  If git eventually tells you "Not currently on any branch.", try maybe 'git pull origin master'._
+
 <a name="local-branches"/>
 ### Working with local branches:
 
