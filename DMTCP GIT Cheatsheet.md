@@ -86,7 +86,7 @@ _NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branc
         # You may need to type 'git rebase --continue' several times, if you have multiple commits
         git rebase --continue
 
-_NOTE:  If git eventually tells you "Not currently on any branch.", try maybe 'git pull origin master'._
+_NOTE:  If git eventually tells you "Not currently on any branch.", try maybe 'git pull origin master'.  You might see "Not currently on any branch." if you are in the middle of a 'git rebase --continue'.  You can test this by typing 'git rebase --continue' and seeing if you get the error message 'No rebase in progress?'._
 
 <a name="local-branches"/>
 ### Working with local branches:
