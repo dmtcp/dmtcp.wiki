@@ -38,7 +38,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 <a name="basic-workflow"/>
 ### Basic workflow:
 
-_NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branch (trunk) for the DMTCP repo. (Actually, 'origin/master' seems to be a local branch that can be updated using 'git fetch', but 'git pull'' usually does this automatically by pulling from the remote 'origin/master'.).  However, 'master' is usually the main branch of the local repo.  'HEAD' is usually the latest revision of a branch.  'HEAD~2' refers to two revisions prior to 'HEAD'._
+_NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branch (trunk) for the DMTCP repo. (Actually, 'origin/master' seems to be a local branch that can be updated using 'git fetch', but 'git pull'' usually does this automatically by pulling from the remote 'origin/master'.)  However, 'master' is usually the main branch of the local repo.  'HEAD' is usually the latest revision of a branch.  'HEAD~2' refers to two revisions prior to 'HEAD'._
 
 1. Local commits:
 
