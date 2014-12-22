@@ -1,6 +1,6 @@
 Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
-##### Table of Contents  
+##### Table of Contents
 
 [One time initialization] (#init)
 
@@ -11,6 +11,8 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 [Playing with local commits] (#rebase-commits)
 
 [Maintaining dmtcp fork] (#fork-repo)
+
+[Moving from read-only to read-write repo] (#read-only-repo)
 
 
 <a name="init"/>
@@ -117,8 +119,8 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
     1. To delete a commit, just delete the corresponding line.
     2. To reorder commits, reorder the corresponding lines.
 
-    In some cases, you will instead get the message 'Working tree is dirty', accompanied
-    by a series of statements 'FILE: needs update'.  In this case, ask an expert what to do.
+    _**FIXME:**  In some cases, you will instead get the message 'Working tree is dirty', accompanied
+    by a series of statements 'FILE: needs update'.  In this case, ask an expert what to do._
 
 2. Merging several commits into a single commit:
 
@@ -162,8 +164,8 @@ Sometimes, it is useful to push your local branches to github to make it more ac
         # Now push changes to github fork
         git push <remotename> <branchname>
 
-<a name="fork-repo"/>
-### Moving from a readonly to read-write repository:
+<a name="read-only-repo"/>
+### Moving from a read-only to read-write repository:
 
 If you have checked out a read-only version from github and have some local commits that you need to push to github, you need to do the following:
 
