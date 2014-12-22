@@ -117,6 +117,9 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
     1. To delete a commit, just delete the corresponding line.
     2. To reorder commits, reorder the corresponding lines.
 
+    In some cases, you will instead get the message 'Working tree is dirty', accompanied
+    by a series of statements 'FILE: needs update'.  In this case, ask an expert what to do.
+
 2. Merging several commits into a single commit:
 
     1. Execute `git rebase -i HEAD~10` to open the editor.
