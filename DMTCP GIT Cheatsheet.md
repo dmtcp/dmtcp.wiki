@@ -139,7 +139,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 <a name="fork-repo"/>
 ### Maintaining your private dmtcp fork on github with your private branches:
 
-Sometimes, it is useful to push you local branches to github to make it more accessible. Here is a list of steps, that I use:
+Sometimes, it is useful to push your local branches to github to make it more accessible. Here is a list of steps, that I use:
 
 1. Create a fork of dmtcp/dmtcp: go to https://github.com/dmtcp/dmtcp and click on "Fork" on top right. (See [https://help.github.com/articles/fork-a-repo](https://help.github.com/articles/fork-a-repo) for more info)
 
@@ -165,7 +165,7 @@ Sometimes, it is useful to push you local branches to github to make it more acc
 <a name="fork-repo"/>
 ### Moving from a readonly to read-write repository:
 
-If you have checkout a read-only version from github and have some local commits that you need to push to github, you need to do the following:
+If you have checked out a read-only version from github and have some local commits that you need to push to github, you need to do the following:
 
         git remote set-url origin git@github.com:dmtcp/dmtcp.git
         git fetch origin
