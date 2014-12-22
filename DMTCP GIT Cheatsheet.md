@@ -2,7 +2,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 ##### Table of Contents
 
-[One time initialization] (#init)
+[One-time initialization] (#init)
 
 [Basic workflow] (#basic-workflow)
 
@@ -16,7 +16,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 
 <a name="init"/>
-### One time initialization:
+### One-time initialization:
 
 1. Create github account:
 
@@ -120,7 +120,10 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
     2. To reorder commits, reorder the corresponding lines.
 
     _**FIXME:**  In some cases, you will instead get the message 'Working tree is dirty', accompanied
-    by a series of statements 'FILE: needs update'.  In this case, ask an expert what to do._
+    by a series of statements 'FILE: needs update'.  In this case, ask an expert what to do.  (It probably
+    means that you have some local edits that have not been committed, along with commits that were pulled
+    from the outside.  Commit your local edits, and you can then combine them with the external commit.
+    Alternatively, revert your local edits if you no longer want them.)_
 
 2. Merging several commits into a single commit:
 
