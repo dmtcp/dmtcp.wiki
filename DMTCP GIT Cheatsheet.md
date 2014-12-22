@@ -74,10 +74,16 @@ _NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branc
 
         # List the conflicting files:
         git status # will list the conflicting files as "both modified"
+        # Search for '<<<' in files, to see any conficts in the files with "both modified":
+        grep -r '<<<' ./
         # manually edit the files:
         vi <filename>
         ...
+        # git will still list the files as "both modified" until you use 'git add'
+        # In git, 'git add' means both:  (1) to stage a file for a commit; and (2) to resolve a conflict
         git add <filename> ...
+        git rebase --continue
+        # You may need to type 'git rebase --continue' several times, if you have multiple commits
         git rebase --continue
 
 _NOTE:  If git eventually tells you "Not currently on any branch.", try maybe 'git pull origin master'._
