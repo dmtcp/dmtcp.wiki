@@ -1,5 +1,15 @@
 Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
+*WARNING*: 
+
+1. If you have any doubts about the commit history in your local repository, do not push the changes to github repository and ask for help instead.
+
+1. Never do a force push, i.e. never use 'git push --force'. A force push pollutes the 
+
+1. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.
+
+1. Do no use 'git merge' unless you know what you are doing and are aware of what the end result will look like.  See https://www.atlassian.com/git/tutorials/merging-vs-rebasing for a explanation of merging and rebasing.
+
 ##### Table of Contents
 
 [One-time initialization] (#init)
@@ -38,7 +48,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 <a name="basic-workflow"/>
 ### Basic workflow:
 
-_NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branch (trunk) for the DMTCP repo. (Actually, 'origin/master' seems to be a local branch that can be updated using 'git fetch', but 'git pull'' usually does this automatically by pulling from the remote 'origin/master'.)  However, 'master' is usually the main branch of the local repo.  'HEAD' is usually the latest revision of a branch.  'HEAD~2' refers to two revisions prior to 'HEAD'._
+_NOTE:  'origin' is the DMTCP repo at github.  'remote' refers to a remote repository (thus 'origin' is also a remote). 'master' is the main branch (trunk) of in a git repo (local or remote).  The term '<remote>/<branch>' is used to refer to a specific branche on a particular remote. 'HEAD' is usually the latest revision of a branch.  'HEAD~2' refers to two revisions prior to 'HEAD'._
 
 1. Local commits:
 
@@ -54,7 +64,21 @@ _NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branc
         git commit
 
 1. Push your changes to github repository:
- 
+
+  At some point your history looks something like this:
+
+        ...A->B->C->D->E->F (master in your local repository)
+                  \
+                   P->Q->R (master on github repository)
+
+  As we can see, the two repositories diverged after commit 'C'.  At this point, we need to update our local repository/branch so that it looks like the following:
+
+        ...A->B->C->P->Q->R->D->E->F
+
+  At this point, we can easily push our local changes to the github repository and it would look as if our commits D->E->F are on top of the master HEAD.
+
+  Here are the steps to achieve the above results:
+
         # make sure you do not have any uncommitted changes
         git status
         # Now get the latest changes from svn.
@@ -65,7 +89,7 @@ _NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branc
 
     1. If you cloned the dmtcp repository and you have commit writes, "git push" will push your changes into the repository.
 
-    1. If you clones your private fork of dmtcp repository, this will push the changes to your private fork.  At this poing you can create a pull request on github.com. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
+    1. If you clones your private fork of dmtcp repository, this will push the changes to your private fork.  At this point you can create a pull request on github.com. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
  
 1. Resolving conflicts: 
     During `git pull --rebase`, there might be some conflicts. In such situations,
@@ -74,19 +98,16 @@ _NOTE:  'origin' is the DMTCP repo at github.  'origin/master' is the main branc
 
         # List the conflicting files:
         git status # will list the conflicting files as "both modified"
-        # Search for '<<<' in files, to see any conficts in the files with "both modified":
-        grep -r '<<<' ./
-        # manually edit the files:
+        # manually edit the files (search for '<<<' in conflicting files):
         vi <filename>
         ...
-        # git will still list the files as "both modified" until you use 'git add'
-        # In git, 'git add' means both:  (1) to stage a file for a commit; and (2) to resolve a conflict
+        # Once you have edited the file(s), mark them as resolved by doing a 'git add'.
+        # (git will still list the files as "both modified" until you use 'git add'.
+        #  In git, 'git add' means both:  (1) to stage a file for a commit; and
+        #  (2) to resolve a conflict)
         git add <filename> ...
         git rebase --continue
-        # You may need to type 'git rebase --continue' several times, if you have multiple commits
-        git rebase --continue
-
-_NOTE:  If git eventually tells you "Not currently on any branch.", try maybe 'git pull origin master'.  You might see "Not currently on any branch." if you are in the middle of a 'git rebase --continue'.  You can test this by typing 'git rebase --continue' and seeing if you get the error message 'No rebase in progress?'.  Sometimes, in the middle of a rebase, git will be ornery and repeatedly claim that your version has a conflict with the main repo.  A quick way to insist that your version is correct is 'git checkout --ours <FILE> ...'_
+        # You may need to type 'git rebase --continue' several times, if you have multiple conflicting commits
 
 <a name="local-branches"/>
 ### Working with local branches:
@@ -122,6 +143,7 @@ _NOTE:  If git eventually tells you "Not currently on any branch.", try maybe 'g
 
 1. Reorder commits in your local branch:
 
+        # make sure you do not have any uncommitted changes.
         git rebase -i HEAD~10
 
     This will open an editor with last 10 commits. Each commit is represented
@@ -130,11 +152,6 @@ _NOTE:  If git eventually tells you "Not currently on any branch.", try maybe 'g
     1. To delete a commit, just delete the corresponding line.
     2. To reorder commits, reorder the corresponding lines.
 
-    _**FIXME:**  In some cases, you will instead get the message 'Working tree is dirty', accompanied
-    by a series of statements 'FILE: needs update'.  In this case, ask an expert what to do.  (It probably
-    means that you have some local edits that have not been committed, along with commits that were pulled
-    from the outside.  Commit your local edits, and you can then combine them with the external commit.
-    Alternatively, revert your local edits if you no longer want them.)_
 
 2. Merging several commits into a single commit:
 
@@ -187,3 +204,9 @@ If you have checked out a read-only version from github and have some local comm
         git fetch origin
         # From this point onwards you can push to the new origin
         # (assuming you have rw permissions).
+
+### Caveats:
+
+1. You might see "Not currently on any branch." if you are in the middle of a rebase. Do 'git rebase --continue' to finish the rebase.  Eventually, you will see a 'No rebase in progress?' message. This tells us that the rebase is complete and we should be on the correct branch now.
+
+1. Sometimes, in the middle of a rebase, git will be ornery and repeatedly claim that your version has a conflict with the main repo.  This happens when more than one of your local commits conflicts with the origin/master commits.  The solution is to keep resolving these commits and continue with 'git rebase --continue'.
