@@ -6,7 +6,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 1. Never do a force push, i.e. never use 'git push --force'. A force push pollutes the 
 
-1. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.
+1. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.  If you do a 'git pull' by accident and see conflicts, do 'git reset --hard HEAD' to discard the current in-progress pull and continue with 'git pull --rebase'.
 
 1. Do no use 'git merge' unless you know what you are doing and are aware of what the end result will look like.  See https://www.atlassian.com/git/tutorials/merging-vs-rebasing for a explanation of merging and rebasing.
 
@@ -24,6 +24,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 [Moving from read-only to read-write repo] (#read-only-repo)
 
+[Caveats] (#caveats)
 
 <a name="init"/>
 ### One-time initialization:
@@ -205,6 +206,7 @@ If you have checked out a read-only version from github and have some local comm
         # From this point onwards you can push to the new origin
         # (assuming you have rw permissions).
 
+<a name="caveats"/>
 ### Caveats:
 
 1. You might see "Not currently on any branch." if you are in the middle of a rebase. Do 'git rebase --continue' to finish the rebase.  Eventually, you will see a 'No rebase in progress?' message. This tells us that the rebase is complete and we should be on the correct branch now.
