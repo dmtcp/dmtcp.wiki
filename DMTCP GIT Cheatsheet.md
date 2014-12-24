@@ -49,7 +49,7 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 <a name="basic-workflow"/>
 ### Basic workflow:
 
-_NOTE:  'origin' is the DMTCP repo at github.  'remote' refers to a remote repository (thus 'origin' is also a remote). 'master' is the main branch (trunk) of in a git repo (local or remote).  The term '<remote>/<branch>' is used to refer to a specific branche on a particular remote. 'HEAD' is usually the latest revision of a branch.  'HEAD~2' refers to two revisions prior to 'HEAD'._
+_NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repository (thus 'origin' is also a remote). 'master' is the main branch (trunk) in a git repo (local or remote).  The term '<remote>/<branch>' is used to refer to a specific branch on a particular remote. Hence, 'master' is the main branch of your local repo, while 'origin/master' is the main branch of the DMTCP repo at github.  'HEAD' is usually the latest revision of a branch.  'HEAD~2' refers to two revisions prior to 'HEAD'._
 
 1. Local commits:
 
@@ -68,29 +68,36 @@ _NOTE:  'origin' is the DMTCP repo at github.  'remote' refers to a remote repos
 
   At some point your history looks something like this:
 
-        ...A->B->C->D->E->F (master in your local repository)
+        ...A->B->C->D->E->F (master on github repository)
                   \
-                   P->Q->R (master on github repository)
+                   P->Q->R (master in your local repository)
 
-  As we can see, the two repositories diverged after commit 'C'.  At this point, we need to update our local repository/branch so that it looks like the following:
+  As we can see, the two repositories diverged after commit 'C'.  At this point, we need to update our local repository/branch, essentially to _rewrite_ our local history of commits, so that it changes
 
-        ...A->B->C->P->Q->R->D->E->F
+       FROM: ...A->B->C->P->Q->R
 
-  At this point, we can easily push our local changes to the github repository and it would look as if our commits D->E->F are on top of the master HEAD.
+         TO: ...A->B->C->D->E->F->P->Q->R
+
+  After we update our local repository/branch in this way, we can now push our local changes to the github repository in a compatible way, without worrying about a conflict with the github repo.  It will look as if our commits P->Q->R are on top of the master HEAD.
 
   Here are the steps to achieve the above results:
 
         # make sure you do not have any uncommitted changes
+        # git will refuse to rewrite your local history of commits if there are uncommitted changes
         git status
-        # Now get the latest changes from svn.
-        git pull --rebase origin master
-        # resolve conflicts, if any.
-        # Now push changes to your "origin"
-        git push origin master
+        # Now get the latest changes from the github repo
+        git pull --rebase origin master  # 'origin' and 'master' are optional
+        # resolve conflicts, if any (See below on resolving conflicts)
+        # Now push changes to the "origin" from your "master"
+        git push origin master # 'origin' and 'master' are optional
 
-    1. If you cloned the dmtcp repository and you have commit writes, "git push" will push your changes into the repository.
+1. Notes on the above use of 'git pull' and 'git push':
 
-    1. If you clones your private fork of dmtcp repository, this will push the changes to your private fork.  At this point you can create a pull request on github.com. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
+    1. Note that 'git pull --rebase' will create the local history '...A->B->C->D->E->F->P->Q->R'.  If you forget and instead type 'git pull', then you will have created the local history '...A->B->C->P->Q->R->D->E->F'.  If this happens, _do not attempt to re-order commits in your local history_.  That is unlikely to succeed.  Instead, do:  'git log', and look for the last commit of the log that was valid before the bad pull.  Then do: 'git reset --hard <HASH>' where <HASH> is the hash code associated with that last valid commit.  You have now reverted the bad pull.  You can then do 'git pull --rebase' and continue as above.
+
+    1. If you cloned the dmtcp repository and you have commit rights, "git push" will push your changes into the repository.
+
+    1. If you cloned your own private fork of the dmtcp repository, this will push the changes to your private fork.  At this point you can create a pull request on github.com. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
  
 1. Resolving conflicts: 
     During `git pull --rebase`, there might be some conflicts. In such situations,
@@ -103,12 +110,13 @@ _NOTE:  'origin' is the DMTCP repo at github.  'remote' refers to a remote repos
         vi <filename>
         ...
         # Once you have edited the file(s), mark them as resolved by doing a 'git add'.
-        # (git will still list the files as "both modified" until you use 'git add'.
-        #  In git, 'git add' means both:  (1) to stage a file for a commit; and
-        #  (2) to resolve a conflict)
+        # (git will still list the files as "both modified" until you use 'git add'.)
+        #  In git, 'git add' is used both:  (1) to stage a file for a commit; and
+        #  (2) to resolve a conflict
         git add <filename> ...
         git rebase --continue
-        # You may need to type 'git rebase --continue' several times, if you have multiple conflicting commits
+        # You may need to type 'git rebase --continue' several times,
+        #   in the case that you have multiple conflicting commits
 
 <a name="local-branches"/>
 ### Working with local branches:
