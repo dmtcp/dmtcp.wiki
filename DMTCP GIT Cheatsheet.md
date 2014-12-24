@@ -91,7 +91,7 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
         # Now push changes to the "origin" from your "master"
         git push origin master # 'origin' and 'master' are optional
 
-1. Notes on the above use of 'git pull' and 'git push':
+1. _Notes on the above use of 'git pull' and 'git push':_
 
     1. Note that 'git pull --rebase' will create the local history '...A->B->C->D->E->F->P->Q->R'.  If you forget and instead type 'git pull', then you will have created the local history '...A->B->C->P->Q->R->D->E->F'.  If this happens, _do not attempt to re-order commits in your local history_.  That is unlikely to succeed.  Instead, do:  'git log', and look for the last commit of the log that was valid before the bad pull.  Then do: 'git reset --hard <HASH>' where <HASH> is the hash code associated with that last valid commit.  You have now reverted the bad pull.  You can then do 'git pull --rebase' and continue as above.
 
