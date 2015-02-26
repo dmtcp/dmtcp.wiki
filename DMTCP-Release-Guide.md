@@ -1,4 +1,3 @@
-# Release Guide
 
 This guide describes the process of doing an official release of DMTCP.
 
