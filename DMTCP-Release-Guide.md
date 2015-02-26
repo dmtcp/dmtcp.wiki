@@ -1,0 +1,59 @@
+# Release Guide
+
+This guide describes the process of doing an official release of DMTCP.
+
+-----------------------------------------------------------------------
+
+## Prerequisites
+
+1. Go to [DMTCP github milestones](https://github.com/dmtcp/dmtcp/milestones) and create a milestone for the intended release.
+
+1. Add this milestone to open issues that should be resolved for the release.
+
+1. Create a new issue `Release notes for <VERSION>` with the above milestone.  This is where we'll record the changelog/news. (TODO: Create a separate Changelog file to keep track of all changes that went in.)
+
+## Preparation
+1. Go to [DMTCP github milestones](https://github.com/dmtcp/dmtcp/milestones) and tag all "unresolved" issues with the next release milestone (create the next milestone if not already created).
+
+1. Edit the "release notes" issue to reflect the new release.
+
+1. Update VERSION file to include the release version.
+
+1. Run autogen.sh to generated updated configure.ac and Makefile.in.
+
+1. Update NEWS file.
+
+1. Commit all files.
+
+
+## Tagging the release
+
+1. Ensure that you can build and pass all the tests.
+
+        $ make check
+
+2. First tag the required SHA and then push it to github:
+
+        $ git tag <X.Y.Z>[-rcR]>
+        $ git push origin <TAG>
+
+    > NOTE: `X.Y.Z` is based on [semantic versioning](http://semver.org/) scheme. `R` is release
+            candidate version that starts with 1.
+
+    > Alternatively, you can tag the commit directly on github.com.
+
+## Creating the Release:
+
+1. Use github to generate a release from the previously created tag.
+
+1. Share the tarball on SourceForge website (see [SourceForge release guide](http://sourceforge.net/p/forge/documentation/Release%20Files%20for%20Download/) for more information).
+
+1. Create a news item on SourceForge.
+
+1. Update dmtcp.sourceforge.net to add a news item about the new release.
+
+1. Update dmtcp.sourceforge.net/downloads.html to reflect the new release.
+
+## TODO: Preparing a Debian release
+## TODO: Preparing a Fedora release
+## TODO: Preparing an OpenSUSE release
