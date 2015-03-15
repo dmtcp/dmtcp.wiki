@@ -1,14 +1,16 @@
 Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
-*WARNING*: 
+*WARNING*:
 
-1. If you have any doubts about the commit history in your local repository, do not push the changes to github repository and ask for help instead.
+1. **MOST IMPORTANT:**  If you get into a state where you don't want to be, then copy your entire directory tree somewhere else for safety.  Then try 'git reset --soft HEAD~1' to undo one local commit at a time.  Then try applying the advice below.
 
-1. Never do a force push, i.e. never use 'git push --force'. A force push pollutes the 
+2. If you have any doubts about the commit history in your local repository, do not push the changes to github repository and ask for help instead.
 
-1. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.  If you do a 'git pull' by accident and see conflicts, do 'git reset --hard HEAD' to discard the current in-progress pull and continue with 'git pull --rebase'.
+3. Never do a force push, i.e. never use 'git push --force'. A force push pollutes the 
 
-1. Do no use 'git merge' unless you know what you are doing and are aware of what the end result will look like.  See https://www.atlassian.com/git/tutorials/merging-vs-rebasing for a explanation of merging and rebasing.
+4. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.  If you do a 'git pull' by accident and see conflicts, do 'git reset --hard HEAD' to discard the current in-progress pull and continue with 'git pull --rebase'.
+
+5. Do no use 'git merge' unless you know what you are doing and are aware of what the end result will look like.  See https://www.atlassian.com/git/tutorials/merging-vs-rebasing for a explanation of merging and rebasing.
 
 ##### Table of Contents
 
