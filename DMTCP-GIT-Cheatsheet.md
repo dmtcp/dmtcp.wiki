@@ -8,7 +8,8 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 3. Never do a force push, i.e. never use 'git push --force'. A force push pollutes the 
 
-4. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.  If you do a 'git pull' by accident and see conflicts, do 'git reset --hard HEAD' to discard the current in-progress pull and continue with 'git pull --rebase'.
+4. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.  If you do a 'git pull' by accident and see conflicts, do 'git reset --hard HEAD' to discard the current in-progress pull and continue with 'git pull --rebase'.  
+*(There is a crucial difference between svn and git here.  In svn, if two people edit two independent files, it is safe to commit them in any order.  There is no conflict.  But in git, if you fall to use the '--rebase' flag, then git will create two branches from the two independent commits, and then do the trivial 'git merge' of the two independent files.  'git merge' can create problems.)*
 
 5. Do no use 'git merge' unless you know what you are doing and are aware of what the end result will look like.  See https://www.atlassian.com/git/tutorials/merging-vs-rebasing for a explanation of merging and rebasing.
 
