@@ -191,6 +191,8 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
 <a name="fork-repo"/>
 ### Maintaining your private dmtcp fork on github with your private branches:
 
+_*TERMINOLOGY NEEDED TO UNDERSTAND THIS SECTION:*_  "forked repo" (a repo at USER/dmtcp, instead of the repo dmtcp/dmtcp), "a remote in your local dmtcp-git", "private repo", "local branch", "git checkout < local >" (where < local > should be replaced by ???)
+
 Sometimes, it is useful to push your local branches to github to make it more accessible. Here is a list of steps, that I use:
 
 1. Create a fork of dmtcp/dmtcp: go to https://github.com/dmtcp/dmtcp and click on "Fork" on top right. (See [https://help.github.com/articles/fork-a-repo](https://help.github.com/articles/fork-a-repo) for more info)
@@ -223,13 +225,13 @@ Sometimes, it is useful to push your local branches to github to make it more ac
 
 1. At this point, we can create a pull request to allow others to do a code-review before the changes are pushed into the master branch of the main repository.
 
-1. To create a pull request, go to your private fork (github.com/<USER>/dmtcp.git) and select the branch that you was to create pull request for.
+1. To create a pull request, go to your private fork (github.com/<USER>/dmtcp.git) and select the branch that you want to create pull request for.
 
 1. Click the "Pull Request" button, edit description, and publish the request.
 
 1. You can update your pull request automatically by pushing changes to the corresponding branch.
 
-1. Once satisfied with the changes, it's now time to push the changes into dmtcp/dmtcp master.
+1. Once satisfied with the changes, it's now time to push the changes into dmtcp/dmtcp master.  _IS THIS DONE BY: git checkout -b master ??_
 
 Notice that this will not create separate pull requests for each commit. Instead, all your commits are part of a single pull request. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
 
