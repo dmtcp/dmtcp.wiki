@@ -258,6 +258,9 @@ To create a pull request, go to github.com/gc00/dmtcp and select the
 
 _AND JUST ABOVE, WE INTRODUCE A "FEATURE" BRANCH.  IT'S UNCLEAR IF THIS IS RELATED TO A "BRANCH NAME"._
 
+_IN THE END, I DID:  git push gc00 master:fix-mtcp-restart<br>
+AND git ACCEPTED THIS.  I USED THE : SYNTAX, BECAUSE git help push SAID THAT I SHOULD USE A : .  SO, IT APPEARS THAT WHAT git CALLS A refspec IS THE SAME AS WHAT WE ARE CALLING A some-feature.  BUT WHEN WE USE IT AS A refspec, WE NEED TO PUT A : IN THE MIDDLE OF IT.  PRESUMABLY, IF WE USE A feature-spec INSTEAD, WE DON'T NEED THE :, BUT THE SYNTAX OF feature-specs SEEMS TO BE MORE OBSCURE.  :-( _
+
 <a name="pull-request"/>
 ### Creating a pull request for your changes:
 
