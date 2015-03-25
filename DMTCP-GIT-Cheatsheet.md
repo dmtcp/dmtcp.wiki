@@ -246,20 +246,23 @@ Now let's assume you made some local commits in your local master. To push
 them to your forked repo, do: <br>
     git push gc00 some-feature
 
-_OKAY, SO HERE WE ARE INTRODUCING NEW ASPECT OF GIT:  FEATURES.  THE FORKED REPO HAS A REMOTE CALLED GC00, IT CAN HAVE BRANCHES, AND WE'VE BEEN CAREFUL NOT TO USE BRANCHES IN THE EXTENDED EXAMPLE, AND IT HAS FEATURES_
+_OKAY, SO HERE WE ARE INTRODUCING NEW ASPECT OF GIT:  FEATURES.  THE FORKED REPO HAS A REMOTE CALLED GC00, IT CAN HAVE BRANCHES, BUT HOW DO branches AND features RELATE IN THE EXTENDED EXAMPLE BELOW?_
 
 Here "gc00" refers to a remote and "some-feature" refers to the branch on
 remote "gc00" where you want to push changes.
 
-_SO PROBABLY A "FEATURE" IS A SYNONYM FOR A "BRANCH NAME".  BUT JUST TO MAKE THIS EXTRA COMPLICATED, WHEN YOU ACTUALLY TRY TO DO A "PUSH", GIT COMPLAINS ABOUT A WRONG "REFSPEC".  SO, WE NOW HAVE REPO, FEATURE, BRANCH NAME, REFSPEC, AND NAME OF REMOTE.  WE ALSO HAVE "origin/master" WHERE origin is a ???, and master is a ???.  BOTH origin AND master CAN COME AS local OR remote._
+_SO PROBABLY A "FEATURE" IS A KIND OF "BRANCH NAME".  BUT WHEN YOU ACTUALLY TRY TO DO A "PUSH", GIT COMPLAINS THAT IT NEEDS A "REFSPEC".  SO, WE NOW HAVE REPO, FEATURE, BRANCH NAME, REFSPEC, AND NAME OF REMOTE.  WE ALSO HAVE "origin/master" WHERE origin is a ???, and master is a ???.  BOTH origin AND master CAN COME AS local OR remote._
 
 To create a pull request, go to github.com/gc00/dmtcp and select the
 "some-feature" branch and click "Pull Request".
 
-_AND JUST ABOVE, WE INTRODUCE A "FEATURE" BRANCH.  IT'S UNCLEAR IF THIS IS RELATED TO A "BRANCH NAME"._
+_AND JUST ABOVE, WE INTRODUCE A "FEATURE" BRANCH.  IT'S UNCLEAR IF THIS IS RELATED TO A "BRANCH NAME", BUT SEE BELOW._
 
-_IN THE END, I DID:  git push gc00 master:fix-mtcp-restart<br>
-AND git ACCEPTED THIS.  I USED THE : SYNTAX, BECAUSE git help push SAID THAT I SHOULD USE A : .  SO, IT APPEARS THAT WHAT git CALLS A refspec IS THE SAME AS WHAT WE ARE CALLING A some-feature.  BUT WHEN WE USE IT AS A refspec, WE NEED TO PUT A : IN THE MIDDLE OF IT.  PRESUMABLY, IF WE USE A feature-spec INSTEAD, WE DON'T NEED THE :, BUT THE SYNTAX OF feature-specs SEEMS TO BE MORE OBSCURE.  :-( _
+_IN THE END, I DID:<br>
+    git push gc00 master:fix-mtcp-restart<br>
+I DISCOVERED THIS BY DOING:<br>
+    git remote -v<br>
+TO FIND THE FIRST ARGUMENT OF "push", AND THEN DOING git help push IN ORDER TO LEARN NOW TO WRITE A refspec (THE SECOND ARGUMENT, WITH THE ':' IN THE MIDDLE OF IT).  I'M GUESSING THAT refspec IS A SYNONYM FOR some-feature, ABOVE.  :-)
 
 <a name="pull-request"/>
 ### Creating a pull request for your changes:
