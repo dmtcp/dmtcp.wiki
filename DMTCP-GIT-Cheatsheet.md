@@ -223,21 +223,27 @@ Sometimes, it is useful to push your local branches to github to make it more ac
 Here are the simple steps (after you have created a fork in your account):
 
 One time setup:
+
 1. git clone git@github.com:dmtcp/dmtcp.git
+
 2. cd dmtcp
+
 3. git remote add gc00 git@github.com:gc00/dmtcp.git
+
 4. git fetch gc00
 
 At this point you have configured two remotes:
+
 a. "origin" -- the default remote pointing to the original clone source
 (i.e., git@github.com:dmtcp/dmtcp.git)
+
 b. "gc00" -- the one we added in step 3 above (git@github.com:
 gc00/dmtcp.git)
 
 You can add more remotes as needed.  To view the remotes, type `git remote`.
 
 Now let's assume you made some local commits in your local master. To push
-them to your forked repo, do:
+them to your forked repo, do: <br>
     git push gc00 some-feature
 
 Here "gc00" refers to a remote and "some-feature" refers to the branch on
