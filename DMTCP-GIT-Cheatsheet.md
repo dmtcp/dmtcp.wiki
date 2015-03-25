@@ -193,6 +193,8 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
 
 _*TERMINOLOGY NEEDED TO UNDERSTAND THIS SECTION:*_  "forked repo" (a repo at USER/dmtcp, instead of the repo dmtcp/dmtcp), "a remote in your local dmtcp-git", "private repo", "local branch", "git checkout < local >" (where < local > should be replaced by ???)
 
+_*MISSING CONTEXT:*_  How do you list all of your forked repos?  How do you list all of your local branchnames?  How do you list all of your remote branchnames on your forked repos?  What is a remotename (maybe the name of a forked repo?)??  What is a < local >, and how would you list the name of your < local >?
+
 Sometimes, it is useful to push your local branches to github to make it more accessible. Here is a list of steps, that I use:
 
 1. Create a fork of dmtcp/dmtcp: go to https://github.com/dmtcp/dmtcp and click on "Fork" on top right. (See [https://help.github.com/articles/fork-a-repo](https://help.github.com/articles/fork-a-repo) for more info)
