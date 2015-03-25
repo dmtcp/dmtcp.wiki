@@ -25,6 +25,8 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 [Maintaining dmtcp fork] (#fork-repo)
 
+[Creating Pull Requests] (#pull-request)
+
 [Moving from read-only to read-write repo] (#read-only-repo)
 
 [Caveats] (#caveats)
@@ -38,13 +40,14 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
     1. If you plan to push changes directly to the github repository, have yourself added as a developer to the dmtcp project.
 
-    1. Alternatively, create a private fork of the dmtcp repository in your github account and push changes to your private fork. You can then create a pull request to merge your changes into the dmtcp repository.  See https://help.github.com/articles/using-pull-requests for getting started with pull requests.
+1. Create a fork of the dmtcp repository in your github account: 
+    1. goto https://github.com/dmtcp/dmtcp and click on the "fork" button near the top right corner.
 
 1. Clone the repository to get the source code:
 
         git clone git@github.com:dmtcp/dmtcp.git
 
-  To clone your private repository, use the following command:
+  To clone the fork from your github account, use the following command:
 
         git clone git@github.com:<GITHUB-USER-NAME>/dmtcp.git
     
@@ -66,6 +69,9 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
         hack; hack; hack;
         git add .
         git commit
+
+1. If the changeset is non-trivial, you should create a pull-request and ask other to do a code-review. See [creating pull request] (#pull-request) for more information.
+
 
 1. Push your changes to github repository:
 
@@ -120,6 +126,7 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
         git rebase --continue
         # You may need to type 'git rebase --continue' several times,
         #   in the case that you have multiple conflicting commits
+
 
 <a name="local-branches"/>
 ### Working with local branches:
@@ -206,6 +213,25 @@ Sometimes, it is useful to push your local branches to github to make it more ac
         git pull --rebase
         # Now push changes to github fork
         git push <remotename> <branchname>
+
+<a name="pull-request"/>
+### Creating a pull request for your changes:
+
+1. Make sure you have a private fork of the dmtcp repo under your account.
+
+1. Push changes to your private fork as shown above.
+
+1. At this point, we can create a pull request to allow others to do a code-review before the changes are pushed into the master branch of the main repository.
+
+1. To create a pull request, go to your private fork (github.com/<USER>/dmtcp.git) and select the branch that you was to create pull request for.
+
+1. Click the "Pull Request" button, edit description, and publish the request.
+
+1. You can update your pull request automatically by pushing changes to the corresponding branch.
+
+1. Once satisfied with the changes, it's now time to push the changes into dmtcp/dmtcp master.
+
+Notice that this will not create separate pull requests for each commit. Instead, all your commits are part of a single pull request. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
 
 <a name="read-only-repo"/>
 ### Moving from a read-only to read-write repository:
