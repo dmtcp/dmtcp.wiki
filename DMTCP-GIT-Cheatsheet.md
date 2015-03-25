@@ -246,11 +246,17 @@ Now let's assume you made some local commits in your local master. To push
 them to your forked repo, do: <br>
     git push gc00 some-feature
 
+_OKAY, SO HERE WE ARE INTRODUCING NEW ASPECT OF GIT:  FEATURES.  THE FORKED REPO HAS A REMOTE CALLED GC00, IT CAN HAVE BRANCHES, AND WE'VE BEEN CAREFUL NOT TO USE BRANCHES IN THE EXTENDED EXAMPLE, AND IT HAS FEATURES_
+
 Here "gc00" refers to a remote and "some-feature" refers to the branch on
 remote "gc00" where you want to push changes.
 
+_SO PROBABLY A "FEATURE" IS A SYNONYM FOR A "BRANCH NAME"_
+
 To create a pull request, go to github.com/gc00/dmtcp and select the
 "some-feature" branch and click "Pull Request".
+
+_AND JUST ABOVE, WE INTRODUCE A "FEATURE" BRANCH.  IT'S UNCLEAR IF THIS IS RELATED TO A "BRANCH NAME"._
 
 <a name="pull-request"/>
 ### Creating a pull request for your changes:
