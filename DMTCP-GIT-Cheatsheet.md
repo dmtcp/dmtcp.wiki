@@ -251,7 +251,7 @@ _OKAY, SO HERE WE ARE INTRODUCING NEW ASPECT OF GIT:  FEATURES.  THE FORKED REPO
 Here "gc00" refers to a remote and "some-feature" refers to the branch on
 remote "gc00" where you want to push changes.
 
-_SO PROBABLY A "FEATURE" IS A SYNONYM FOR A "BRANCH NAME"_
+_SO PROBABLY A "FEATURE" IS A SYNONYM FOR A "BRANCH NAME".  BUT JUST TO MAKE THIS EXTRA COMPLICATED, WHEN YOU ACTUALLY TRY TO DO A "PUSH", GIT COMPLAINS ABOUT A WRONG "REFSPEC".  SO, WE NOW HAVE REPO, FEATURE, BRANCH NAME, REFSPEC, AND NAME OF REMOTE.  WE ALSO HAVE "origin/master" WHERE origin is a ???, and master is a ???.  BOTH origin AND master CAN COME AS local OR remote._
 
 To create a pull request, go to github.com/gc00/dmtcp and select the
 "some-feature" branch and click "Pull Request".
