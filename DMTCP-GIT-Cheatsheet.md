@@ -283,6 +283,16 @@ TO FIND THE FIRST ARGUMENT OF "push", AND THEN DOING git help push IN ORDER TO L
 
 Notice that this will not create separate pull requests for each commit. Instead, all your commits are part of a single pull request. See https://help.github.com/articles/using-pull-requests for more information about pull requests.
 
+_these are some gotchas to be aware of in the above instructions._
+
+1. First of all, master is a branch.  But you will have to use -f if you are pushing to myremote/master, where myremote is the name of the forked repo that you created.  So, it is better to use a different branch from master.  At least this will allow you to do separate pull-requests in parallel, with each pull-request corresponding to a different BRANCHNAME,
+
+2. Second, to switch to a different branch, do not use the "git branch" command.  Instead use the "git checkout" command.  Assuming that this is a pre-existing branch (assuming you created the branch at the github site), do not use the -b flag.  The "-b" flag stands for "branch", and hence it should be avoided when checking out a branch.
+
+3. Third, a disadvantage of having used a branch that is not "master" is that you will probably want to adjust your commits with the "git rebase --interactive" command.  This will not work.  You will be tempted to type "git rebase --interactive".  That will produce a git message:  "There is no tracking information for the current branch.  Please specify which branch you want to rebase against."  You will then be tempted to type "git rebase --interactive BRANCHNAME".  That will produce a trivial interactive session with the "noop" commit.  If you want to rebase your commits on BRANCHNAME, then you should type "git rebase --interactive master", where "master" is the name of the branch that you should avoid in these operations.
+
+4.  If all went well, "git status" shows that you are still on the BRANCHNAME branch.  You should now be able to go to the github site, and generate a pull request for myremote/BRANCHNAME, where myremote is the name of your forked repo.
+
 <a name="read-only-repo"/>
 ### Moving from a read-only to read-write repository:
 
