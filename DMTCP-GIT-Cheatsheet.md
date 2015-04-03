@@ -258,7 +258,7 @@ To create a pull request, go to github.com/gc00/dmtcp and select the
 
 _AND JUST ABOVE, WE INTRODUCE A "FEATURE" BRANCH.  IT'S UNCLEAR IF THIS IS RELATED TO A "BRANCH NAME", BUT SEE BELOW._
 
-_IN THE END, I DID:<br>
+IN THE END, I DID:<br>
     git push gc00 master:fix-mtcp-restart<br>
 I DISCOVERED THIS BY DOING:<br>
     git remote -v<br>
@@ -287,7 +287,8 @@ _these are some gotchas to be aware of in the above instructions._
 
 1. First of all, master is a branch.  But you will have to use -f if you are pushing to myremote/master, where myremote is the name of the forked repo that you created.  So, it is better to use a different branch from master.  At least this will allow you to do separate pull-requests in parallel, with each pull-request corresponding to a different BRANCHNAME,
 
-2. Second, to switch to a different branch, do not use the "git branch" command.  Instead use the "git checkout" command.  Assuming that this is a pre-existing branch (assuming you created the branch at the github site), do not use the -b flag.  The "-b" flag stands for "branch", and hence it should be avoided when checking out a branch.
+2. Second, to switch to a different branch, do not use the "git branch" command.  Instead use the "git checkout" command.  Assuming that this is a pre-existing branch (assuming you created the branch at the github site), do not use the -b flag.  The "-b" flag stands for "branch", and hence it should be avoided when checking out a branch.<br>
+***IMPORTANT:  Note that 'git checkout' is used to mean 'switch to another branch', and 'git checkout' is also used to mean 'get the files from the remote repo and over-write any local work that I've done'.  If you're using 'git checkout' in the meaning of 'switch to another branch', then copy your entire working directory tree to a backup directory tree first.  This will save you lots of heartache.***
 
 3. Third, a disadvantage of having used a branch that is not "master" is that you will probably want to adjust your commits with the "git rebase --interactive" command.  This will not work.  You will be tempted to type "git rebase --interactive".  That will produce a git message:  "There is no tracking information for the current branch.  Please specify which branch you want to rebase against."  You will then be tempted to type "git rebase --interactive BRANCHNAME".  That will produce a trivial interactive session with the "noop" commit.  If you want to rebase your commits on BRANCHNAME, then you should type "git rebase --interactive master", where "master" is the name of the branch that you should avoid in these operations.
 
