@@ -292,7 +292,10 @@ _these are some gotchas to be aware of in the above instructions._
 
 3. Third, a disadvantage of having used a branch that is not "master" is that you will probably want to adjust your commits with the "git rebase --interactive" command.  This will not work.  You will be tempted to type "git rebase --interactive".  That will produce a git message:  "There is no tracking information for the current branch.  Please specify which branch you want to rebase against."  You will then be tempted to type "git rebase --interactive BRANCHNAME".  That will produce a trivial interactive session with the "noop" commit.  If you want to rebase your commits on BRANCHNAME, then you should type "git rebase --interactive master", where "master" is the name of the branch that you should avoid in these operations.
 
-4.  If all went well, "git status" shows that you are still on the BRANCHNAME branch.  You should now be able to go to the github site, and generate a pull request for myremote/BRANCHNAME, where myremote is the name of your forked repo.
+4.  You still need to push your changes to your remoted forked repo.  For example, 'git push gc00'.  'git remote -v' will show you your choices for a remote repo.  Git is likely here to ask for a branchname, and then give an obscure error message about why you can't use a branch name.  A solution is to switch to the 'master' branch (see previous item).  In this case, you will have to do:  'git push -f gc00'.  Note that git will probably not allow you to push to gc00 on the main branch unless you type '-f'.<br>
+***NOTE:  This is a dangerous operation.  If you forget to type 'gc00' above, you will be pushing into the main trunk, even though there has been no pull request yet.***
+
+5.  If all went well, "git status" shows that you are still on the BRANCHNAME branch.  You should now be able to go to the github site, and generate a pull request for myremote/BRANCHNAME, where myremote is the name of your forked repo.
 
 <a name="read-only-repo"/>
 ### Moving from a read-only to read-write repository:
