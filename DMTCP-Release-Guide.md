@@ -16,7 +16,9 @@ This guide describes the process of doing an official release of DMTCP.
 
 1. Edit the "release notes" issue to reflect the new release.
 
-1. Update VERSION file to include the release version.
+1. Update VERSION file to include the release version.  _Verify that the VERSION file has the correct version!!_
+
+1. Update the DMTCP manpages:  (cd manpages; make)_
 
 1. Run autogen.sh to generated updated configure.ac and Makefile.in.
 
@@ -45,7 +47,7 @@ This guide describes the process of doing an official release of DMTCP.
 
 1. Use github to generate a release from the previously created tag.
 
-1. Share the tarball on SourceForge website (see [SourceForge release guide](http://sourceforge.net/p/forge/documentation/Release%20Files%20for%20Download/) for more information).
+1. Share the tarball on SourceForge website (see [SourceForge release guide](http://sourceforge.net/p/forge/documentation/Release%20Files%20for%20Download/) for more information).  _Verify that the tarball on Sourceforge has the right name and that it unpacks with the right top-level directory._
 
 1. Create a news item on SourceForge.
 
