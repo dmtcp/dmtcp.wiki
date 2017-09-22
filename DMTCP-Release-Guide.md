@@ -18,7 +18,7 @@ This guide describes the process of doing an official release of DMTCP.
 
 1. Update VERSION file to include the release version.  _Verify that the VERSION file has the correct version!!_
 
-1. Update the DMTCP manpages:  (cd manpages; make)_
+1. Update the DMTCP manpages:  (cd manpages; make)
 
 1. Run autogen.sh to generated updated configure.ac and Makefile.in.
 
