@@ -28,13 +28,13 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 ### The Github Model:
 
-A "fork" is a copy of the main project under your Github account. While the main project could be owned by an organization or a group of developers/maintainers, you are free to fork a copy of the project under your account, and modify it to your liking.
+A "fork" is a copy of the main project under your Github account. While the main project could be owned by an organization or a group of developers/maintainers, you are free to fork a copy of the project under your account, and modify it to your liking. A corollary of this is that your fork will get outdated from time-to-time, as other developers continue to contribute to the main project. So you'll need to occasionally update your fork with the latest commits from the main project.
 
-If you intend to contribute or submit your patches/changes to the main project, the basic idea is that you commit your changes first to your fork, and then create a request to merge your proposed changes to the main project (a.k.a., a pull request).
+If you intend to contribute or submit your patches/changes to the main project, the basic idea is that first, you commit your changes to your fork, and then create a request to merge your proposed changes to the main project (a.k.a., a pull request).
 
 The maintainers of the project can then review your proposal, and if they approve it, merge it with the main branch.
 
-Sometimes they might ask you to rework your patch. In this case, you go back and change the code, commit, and push the changes to your fork (to the same branch that was used to create the previous merge (a.k.a., pull) request). Github automatically updates the merge (a.k.a., pull) request when you push to the fork. The maintainers can then look at the updated proposal, approve, and merge it with the main branch.
+Sometimes they might ask you to rework your patch. In this case, you go back and change the code, commit your changes, and push the changes to your fork (to the same branch that was used to create the previous merge (a.k.a., pull) request). Github automatically updates the merge (a.k.a., pull) request when you push to the fork. The maintainers can then look at the updated proposal, approve, and merge it with the main branch.
 
 Of course, you can keep your changes to yourself, if the changes are very specific to your use case, and continue to work off of your fork.
 
