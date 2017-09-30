@@ -2,36 +2,42 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
 *WARNING*:
 
-1. **MOST IMPORTANT:**  If you get into a state where you don't want to be, then copy your entire directory tree somewhere else for safety.  Then try 'git reset --soft HEAD~1' to undo one local commit at a time.  Then try applying the advice below.
+1. **MOST IMPORTANT:**  If you get into a state where you don't want to be, then copy your entire directory tree somewhere else for safety.  Then try `git reset --soft HEAD~1` to undo one local commit at a time.  Then try applying the advice below.
 
-2. If you have any doubts about the commit history in your local repository, do not push the changes to github repository and ask for help instead.
+2. If you have any doubts about the commit history in your local repository, do not push the changes to the Github repository and ask for help instead.
 
-3. Never do a force push, i.e. never use 'git push --force'. A force push pollutes the 
+3. Never do a force push, i.e., never use `git push --force`. A force push can potentially destroy the commit history. 
 
-4. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.  If you do a 'git pull' by accident and see conflicts, do 'git reset --hard HEAD' to discard the current in-progress pull and continue with 'git pull --rebase'.  
-*(There is a crucial difference between svn and git here.  In svn, if two people edit two independent files, it is safe to commit them in any order.  There is no conflict.  But in git, if you fall to use the '--rebase' flag, then git will create two branches from the two independent commits, and then do the trivial 'git merge' of the two independent files.  'git merge' can create problems.)*
+4. Do not use a plain 'git pull' (without the --rebase option) unless you know what you are doing.  If you do a 'git pull' by accident and see conflicts, do 'git reset --hard HEAD' to discard the current in-progress pull and continue with 'git pull --rebase'.
+*(There is a crucial difference between svn and git here.  In svn, if two people edit two independent files, it is safe to commit them in any order.  There is no conflict.  But in git, if you fail to use the '--rebase' flag, then git will create two branches from the two independent commits, and then do the trivial 'git merge' of the two independent files.  'git merge' can create problems.)*
 
 5. Do no use 'git merge' unless you know what you are doing and are aware of what the end result will look like.  See https://www.atlassian.com/git/tutorials/merging-vs-rebasing for a explanation of merging and rebasing.
 
-##### Table of Contents
+### Table of Contents
 
-[One-time initialization] (#init)
+ * [The Github Model](#the-github-model)
+ * [One-time initialization](#one-time-initialization)
+ * [Basic workflow](#basic-workflow)
+ * [Managing local branches](#managing-local-branches)
+ * [Playing with local commits](#playing-with-local-commits)
+ * [Maintaining your private DMTCP fork on Github with your private branches](#maintaining-your-private-dmtcp-fork-on-github-with-your-private-branches)
+   * [Extended example of above (maintaining your own fork)](#extended-example-of-above-(maintaining-your-own-fork))
+ * [Creating Pull Requests](#creating-pull-requests)
+ * [Moving from a read-only to read-write repository](#moving-from-a-read-only-to-read-write-repository)
+ * [Caveats](#caveats)
 
-[Basic workflow] (#basic-workflow)
+### The Github Model:
 
-[Managing local branches] (#local-branches)
+A "fork" is a copy of the main project under your Github account. While the main project could be owned by an organization or a group of developers/maintainers, you are free to fork a copy of the project under your account, and modify it to your liking.
 
-[Playing with local commits] (#rebase-commits)
+If you intend to contribute or submit your patches/changes to the main project, the basic idea is that you commit your changes first to your fork, and then create a request to merge your proposed changes to the main project (a.k.a., a pull request).
 
-[Maintaining dmtcp fork] (#fork-repo)
+The maintainers of the project can then review your proposal, and if they approve it, merge it with the main branch.
 
-[Creating Pull Requests] (#pull-request)
+Sometimes they might ask you to rework your patch. In this case, you go back and change the code, commit, and push the changes to your fork (to the same branch that was used to create the previous merge (a.k.a., pull) request). Github automatically updates the merge (a.k.a., pull) request when you push to the fork. The maintainers can then look at the updated proposal, approve, and merge it with the main branch.
 
-[Moving from read-only to read-write repo] (#read-only-repo)
+Of course, you can keep your changes to yourself, if the changes are very specific to your use case, and continue to work off of your fork.
 
-[Caveats] (#caveats)
-
-<a name="init"/>
 ### One-time initialization:
 
 1. Create github account:
@@ -40,19 +46,18 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
 
     1. If you plan to push changes directly to the github repository, have yourself added as a developer to the dmtcp project.
 
-1. Create a fork of the dmtcp repository in your github account: 
-    1. goto https://github.com/dmtcp/dmtcp and click on the "fork" button near the top right corner.
+1. Create a fork of the DMTCP repository in your Github account: 
+    1. Go to https://github.com/dmtcp/dmtcp and click on the "fork" button near the top right corner.
 
-1. Clone the repository to get the source code:
+1. Clone the main repository to get the source code:
 
         git clone git@github.com:dmtcp/dmtcp.git
 
-  To clone the fork from your github account, use the following command:
+1. To clone the repository from your fork, under your Github account, use the following command:
 
         git clone git@github.com:<GITHUB-USER-NAME>/dmtcp.git
     
 
-<a name="basic-workflow"/>
 ### Basic workflow:
 
 _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repository (thus 'origin' is also a remote). 'master' is the main branch (trunk) in a git repo (local or remote).  The term '<remote>/<branch>' is used to refer to a specific branch on a particular remote. Hence, 'master' is the main branch of your local repo, while 'origin/master' is the main branch of the DMTCP repo at github.  'HEAD' is usually the latest revision of a branch.  'HEAD~2' refers to two revisions prior to 'HEAD'._
@@ -70,7 +75,7 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
         git add .
         git commit
 
-1. If the changeset is non-trivial, you should create a pull-request and ask other to do a code-review. See [creating pull request] (#pull-request) for more information.
+1. If the changeset is non-trivial, you should create a pull-request and ask other to do a code-review. See [creating pull request](#creating-pull-request) for more information.
 
 
 1. Push your changes to github repository:
@@ -128,7 +133,6 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
         #   in the case that you have multiple conflicting commits
 
 
-<a name="local-branches"/>
 ### Working with local branches:
 
 1. List branches
@@ -157,7 +161,6 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
         git cherry-pick <commit-sha-from-otherbranch>
         git log # You should now see the commit.
 
-<a name="rebase-commits"/>
 ### Playing with commits:
 
 1. Reorder commits in your local branch:
@@ -188,8 +191,7 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
 
     1. Confirm with `git log`.
     
-<a name="fork-repo"/>
-### Maintaining your private dmtcp fork on github with your private branches:
+### Maintaining your private DMTCP fork on Github with your private branches:
 
 _*TERMINOLOGY NEEDED TO UNDERSTAND THIS SECTION:*_  "forked repo" (a repo at USER/dmtcp, instead of the repo dmtcp/dmtcp), "a remote in your local dmtcp-git", "private repo", "local branch", "git checkout < local >" (where < local > should be replaced by ???)
 
@@ -218,7 +220,7 @@ Sometimes, it is useful to push your local branches to github to make it more ac
         # Now push changes to github fork
         git push <remotename> <branchname>
 
-### Extended example of above (maintaining your own fork):
+#### Extended example of above (maintaining your own fork):
 
 Here are the simple steps (after you have created a fork in your account):
 
@@ -229,6 +231,9 @@ One time setup:
 2. cd dmtcp
 
 3. git remote add gc00 git@github.com:gc00/dmtcp.git
+   
+   Here gc00 is an alias for the remote repository hosted at:
+   git@github.com:gc00/dmtcp.git.
 
 4. git fetch gc00
 
@@ -240,34 +245,21 @@ a. "origin" -- the default remote pointing to the original clone source
 b. "gc00" -- the one we added in step 3 above (git@github.com:
 gc00/dmtcp.git)
 
-You can add more remotes as needed.  To view the remotes, type `git remote`.
+You can add more remotes as needed.  To view the remotes, type `git remote -v`.
 
-Now let's assume you made some local commits in your local master. To push
-them to your forked repo, do: <br>
-    git push gc00 some-feature
+Now let's assume you made some local commits in a local branch. To push
+them to your forked repo, do:
 
-_OKAY, SO HERE WE ARE INTRODUCING NEW ASPECT OF GIT:  FEATURES.  THE FORKED REPO HAS A REMOTE CALLED GC00, IT CAN HAVE BRANCHES, BUT HOW DO branches AND features RELATE IN THE EXTENDED EXAMPLE BELOW?_
+    git push gc00 some-useful-branch-name
 
-Here "gc00" refers to a remote and "some-feature" refers to the branch on
-remote "gc00" where you want to push changes.
+This command will push commits from the local branch to the "gc00" remote. It
+first creates a new branch called: "some-useful-name" on the "gc00" remote and
+then pushes the changes from the local branch to the remote branch.
 
-_SO PROBABLY A "FEATURE" IS A KIND OF "BRANCH NAME".  BUT WHEN YOU ACTUALLY TRY TO DO A "PUSH", GIT COMPLAINS THAT IT NEEDS A "REFSPEC".  SO, WE NOW HAVE REPO, FEATURE, BRANCH NAME, REFSPEC, AND NAME OF REMOTE.  WE ALSO HAVE "origin/master" WHERE origin is a ???, and master is a ???.  BOTH origin AND master CAN COME AS local OR remote._
 
-To create a pull request, go to github.com/gc00/dmtcp and select the
-"some-feature" branch and click "Pull Request".
+### Creating Pull Request:
 
-_AND JUST ABOVE, WE INTRODUCE A "FEATURE" BRANCH.  IT'S UNCLEAR IF THIS IS RELATED TO A "BRANCH NAME", BUT SEE BELOW._
-
-IN THE END, I DID:<br>
-    git push gc00 master:fix-mtcp-restart<br>
-I DISCOVERED THIS BY DOING:<br>
-    git remote -v<br>
-TO FIND THE FIRST ARGUMENT OF "push", AND THEN DOING git help push IN ORDER TO LEARN NOW TO WRITE A refspec (THE SECOND ARGUMENT, WITH THE ':' IN THE MIDDLE OF IT).  I'M GUESSING THAT refspec IS A SYNONYM FOR some-feature, ABOVE.  :-)
-
-<a name="pull-request"/>
-### Creating a pull request for your changes:
-
-1. Make sure you have a private fork of the dmtcp repo under your account.
+1. Make sure you have a private fork of the DMTCP repo under your account.
 
 1. Push changes to your private fork as shown above.
 
@@ -297,7 +289,6 @@ _these are some gotchas to be aware of in the above instructions._
 
 5.  If all went well, "git status" shows that you are still on the BRANCHNAME branch.  You should now be able to go to the github site, and generate a pull request for myremote/BRANCHNAME, where myremote is the name of your forked repo.
 
-<a name="read-only-repo"/>
 ### Moving from a read-only to read-write repository:
 
 If you have checked out a read-only version from github and have some local commits that you need to push to github, you need to do the following:
@@ -307,7 +298,6 @@ If you have checked out a read-only version from github and have some local comm
         # From this point onwards you can push to the new origin
         # (assuming you have rw permissions).
 
-<a name="caveats"/>
 ### Caveats:
 
 1. You might see "Not currently on any branch." if you are in the middle of a rebase. Do 'git rebase --continue' to finish the rebase.  Eventually, you will see a 'No rebase in progress?' message. This tells us that the rebase is complete and we should be on the correct branch now.
