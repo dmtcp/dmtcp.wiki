@@ -18,11 +18,11 @@ Git  cheat sheet for DMTCP developers. Please feel free to modify as needed.
  * [The Github Model](#the-github-model)
  * [One-time initialization](#one-time-initialization)
  * [Basic workflow](#basic-workflow)
- * [Managing local branches](#managing-local-branches)
+ * [Working with local branches](#working-with-local-branches)
  * [Playing with local commits](#playing-with-local-commits)
  * [Maintaining your private DMTCP fork on Github with your private branches](#maintaining-your-private-dmtcp-fork-on-github-with-your-private-branches)
-   * [Extended example of above (maintaining your own fork)](#extended-example-of-above-(maintaining-your-own-fork))
- * [Creating Pull Requests](#creating-pull-requests)
+   * [Extended example of above (maintaining your own fork)](#extended-example-of-above-maintaining-your-own-fork)
+ * [Creating a pull request](#creating-a-pull-request)
  * [Moving from a read-only to read-write repository](#moving-from-a-read-only-to-read-write-repository)
  * [Caveats](#caveats)
 
@@ -161,7 +161,7 @@ _NOTE:  'origin' is the DMTCP repo at github.  "remote" refers to a remote repos
         git cherry-pick <commit-sha-from-otherbranch>
         git log # You should now see the commit.
 
-### Playing with commits:
+### Playing with local commits:
 
 1. Reorder commits in your local branch:
 
@@ -257,7 +257,7 @@ first creates a new branch called: "some-useful-name" on the "gc00" remote and
 then pushes the changes from the local branch to the remote branch.
 
 
-### Creating Pull Request:
+### Creating a pull request:
 
 1. Make sure you have a private fork of the DMTCP repo under your account.
 
