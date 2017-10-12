@@ -45,7 +45,9 @@ This guide describes the process of doing an official release of DMTCP.
 
 ## Creating the Release:
 
-1. Use github to generate a release from the previously created tag.
+1. Use github to generate a release from the previously created tag.  _However, do NOT provide a tarball or zip file
+   on the github page.  Github does not allow us to measure the number of downloads.  Instead, add text directing
+   the user to go to the Sourceforge Downloads page._
 
 1. Share the tarball on SourceForge website (see [SourceForge release guide](http://sourceforge.net/p/forge/documentation/Release%20Files%20for%20Download/) for more information).  _Verify that the tarball on Sourceforge has the right name and that it unpacks with the right top-level directory._
 
