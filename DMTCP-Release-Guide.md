@@ -59,4 +59,24 @@ This guide describes the process of doing an official release of DMTCP.
 
 ## TODO: Preparing a Debian release
 ## TODO: Preparing a Fedora release
+Warning: This is work in progress, it might get rewritten... Last update Oct 12 2017
+Part 1: Creating the package
+1. The easiest way is to have all of this done on a Fedora machine
+2. Download the required dmtcp tarball and unpack it somewhere. For example:
+wget https://sourceforge.net/projects/dmtcp/files/2.5.1/dmtcp-2.5.1.tar.gz
+tar xzf mtcp-2.5.1.tar.gz
+3. make sure rpmbuild package is installed on the machine.
+4. Copy (create directories if necessary) the dmtcp tarball to ~/rpmbuild/SOURCES
+5. Enter the dmtcp/fedora directory (of the extracted tarball) and run:
+rpmbuild -ba dmtcp.spec
+
+After the build is finished, it should result in the following fedora packages at ~/rpmbuild/RPMS/x86_64 
+dmtcp-2.5.1-0.fc26.x86_64.rpm
+dmtcp-debuginfo-2.5.1-0.fc26.x86_64.rpm
+dmtcp-devel-2.5.1-0.fc26.x86_64.rpm
+
+6. If you need/want to change the package version, e.g. from 2.5.1 to 2.5.2, edit the dmtcp/fedora/dmtcp.spec and update the Version field to the new value. Make sure a tarball with the same version exists at ~/rpmbuild/SOURCES and repeat the above steps.
+
+Part 2: Releasing the package to Fedora
+1. Create An account in the FAS (Fedora Account system)
 ## TODO: Preparing an OpenSUSE release
