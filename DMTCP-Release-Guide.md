@@ -75,7 +75,7 @@ dmtcp-2.5.1-0.fc26.x86_64.rpm
 dmtcp-debuginfo-2.5.1-0.fc26.x86_64.rpm
 dmtcp-devel-2.5.1-0.fc26.x86_64.rpm
 
-6. If you need/want to change the package version, e.g. from 2.5.1 to 2.5.2, edit the dmtcp/fedora/dmtcp.spec and update the Version field to the new value. Make sure a tarball with the same version exists at ~/rpmbuild/SOURCES and repeat the above steps.
+6. If you need/want to change the package version, e.g. from 2.5.1 to 2.5.2, edit the dmtcp/fedora/dmtcp.spec and update the Version field to the new value (and create a PR on github for the commit). Make sure a tarball with the same version exists at ~/rpmbuild/SOURCES and repeat the above steps.
 
 Part 2: Releasing the package to Fedora
 1. Create An account in the FAS (Fedora Account system)
