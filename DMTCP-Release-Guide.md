@@ -63,6 +63,9 @@ Warning: This is work in progress, it might get rewritten... Last update Oct 12 
 Part 1: Creating the package
 1. The easiest way is to have all of this done on a Fedora machine
 2. Download the required dmtcp tarball and unpack it somewhere. For example:
+
+        $ make check
+
         $ wget https://sourceforge.net/projects/dmtcp/files/2.5.1/dmtcp-2.5.1.tar.gz
         $ tar xzf mtcp-2.5.1.tar.gz
 3. make sure rpmbuild package is installed on the machine.
