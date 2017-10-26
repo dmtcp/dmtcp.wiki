@@ -71,12 +71,15 @@ Part 1: Creating the package
 3. make sure rpmbuild package is installed on the machine.
 4. Copy (create directories if necessary) the dmtcp tarball to ~/rpmbuild/SOURCES
 5. Enter the dmtcp/fedora directory (of the extracted tarball) and run:
+
         $ rpmbuild -ba dmtcp.spec
 
-After the build is finished, it should result in the following fedora packages at ~/rpmbuild/RPMS/x86_64 
-         dmtcp-2.5.1-0.fc26.x86_64.rpm
-         dmtcp-debuginfo-2.5.1-0.fc26.x86_64.rpm
-         dtcp-devel-2.5.1-0.fc26.x86_64.rpm
+
+
+After the build is finished, it should result in the following fedora packages at ~/rpmbuild/RPMS/x86_64 <br>
+         dmtcp-2.5.1-0.fc26.x86_64.rpm <br>
+         dmtcp-debuginfo-2.5.1-0.fc26.x86_64.rpm <br>
+         dtcp-devel-2.5.1-0.fc26.x86_64.rpm <br>
 
 6. If you need/want to change the package version, e.g. from 2.5.1 to 2.5.2, edit the dmtcp/fedora/dmtcp.spec and update the Version field to the new value (and create a PR on github for the commit). Make sure a tarball with the same version exists at ~/rpmbuild/SOURCES and repeat the above steps.
 
