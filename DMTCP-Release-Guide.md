@@ -87,4 +87,6 @@ Part 2: Releasing the package to Fedora
 1. Create An account in the FAS (Fedora Account system)
 ## TODO: Preparing an OpenSUSE release
 1. Install the rpm-build package on the suse machine: 
+
         $ sudo zypper install rpm-build
+
