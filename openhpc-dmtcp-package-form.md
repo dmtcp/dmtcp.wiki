@@ -16,10 +16,12 @@ certain sections and will not be shown on the resulting issue after submission.
 ---
 #### Software Name
 
+DMTCP
 
 ---
 #### Public URL
 
+http://dmtcp.sourceforge.net
 
 ---
 #### Technical Overview
@@ -29,18 +31,21 @@ provides complimentary functionality to existing OpenHPC components or
 introduces new functionality.
 -->
 
+DMTCP (Distributed MultiThreaded Checkpointing) transparently checkpoints a single-host or distributed computation in user-space -- with no modifications to user code or to the O/S. It works on most Linux applications.  This checkpointing functionality introduces new functionality.  Some MPI implementations (e.g., MVAPICH) include an MPI-specific checkpoint-restart service that disconnects the network, uses BLCR for single-host checkpointing, and then re-connects the network.  In contrast, DMTCP provides distributed checkpointing at the lower POSIX system call layer, and is independent of the particular MPI implementation being used.
 
 ---
 #### Latest stable version number
 
+DMTCP version 2.5.1
 
 ---
 #### Open-source license type
 
+LGPL-3.0
 
 ---
 #### Relationship to component?
-- [ ] contributing developer
+- [x] contributing developer
 - [ ] user
 - [ ] other
 
@@ -49,22 +54,22 @@ If other, please describe:
 
 ---
 #### Build system
-- [ ] autotools-based
+- [x] autotools-based
 - [ ] CMake
 - [ ] other
 
 If other, please describe:
 
 Does the current build system support staged path installations?
-For example: ```make install DESTIR=/tmp/foo``` (or equivalent)
+For example: ```make install DESTDIR=/tmp/foo``` (or equivalent)
 
-- [ ] yes
+- [x] yes
 - [ ] no
 
 
 ---
 #### Does component run in user space or are administrative credentials required?
-- [ ] user space
+- [x] user space
 - [ ] admin
 
 
@@ -72,40 +77,53 @@ For example: ```make install DESTIR=/tmp/foo``` (or equivalent)
 #### Does component require post-installation configuration.
 
 - [ ] yes
-- [ ] no
+- [x] no
 
 If yes, please describe briefly:
 
 
 ---
 #### If component is selected, are you willing and able to collaborate with OpenHPC maintainers during the integration process?
-- [ ] yes
+- [x] yes
 - [ ] no
 
 
 ---
 #### Does the component include test collateral (e.g. regression/verification tests) in the publicly shipped source?
-- [ ] yes
+- [x] yes
 - [ ] no
 
 If yes, please briefly describe the intent and location of the tests.
 
+The tests are in TOP_LEVEL/test.  To run the full suite, do:  'make -j check'  To run a particular test, try 'make -j check-frisbee' for the frisbee test.  The test invokes:
+(cd test && ./autotest.py frisbee)
+At a still lower level, one can do from top-level:
+  make tidy
+  dmtcp_launch -i5 test/frisbee # checkpoint at interval of 5 seconds
+  ^C (kill it)
+  dmtcp_restart ckpt_*.dmtcp
 
 ---
 #### Does the component have additional software dependencies (beyond compilers/MPI) that are not part of standard Linux distributions?
 - [ ] yes
-- [ ] no
+- [x] no
 
 If yes, please list the dependencies and associated licenses.
 
 
 ---
 #### Does the component include online or installable documentation?
-- [ ] yes
+- [x] yes
 - [ ] no
 
 If available online, please provide URL.
 
+  http://dmtcp.sourceforge.net/FAQ.html<br>
+  Also, a DMTCP install will install various man pages for dmtcp_launch, dmtcp_restart, etc.<br>
+  Most development occurs on:<br>
+    https://github.com/dmtcp/dmtcp<br>
+  DMTCP home page:<br>
+    http://dmtcp.github.io/index.html<br>
 
 ---
 #### [Optional]: Would you like to receive additional review feedback by email?
@@ -118,5 +136,5 @@ openhpc-submissions@lists.openhpc.community with the corresponding
 Github Issue # created for your submission.
 --> 
 
-- [ ] yes
+- [x] yes
 - [ ] no
