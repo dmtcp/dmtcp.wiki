@@ -95,13 +95,22 @@ If yes, please describe briefly:
 
 If yes, please briefly describe the intent and location of the tests.
 
-The tests are in TOP_LEVEL/test.  To run the full suite, do:  'make -j check'  To run a particular test, try 'make -j check-frisbee' for the frisbee test.  The test invokes:
-(cd test && ./autotest.py frisbee)
+The tests are in TOP_LEVEL/test.  To run the full suite, do:  
+
+        $ make -j check  
+To run a particular test (e.g. the frisbee test), try 
+
+        $ make -j check-frisbee
+The test invokes:
+
+        $ (cd test && ./autotest.py frisbee)
+
 At a still lower level, one can do from top-level:
-  make tidy
-  dmtcp_launch -i5 test/frisbee # checkpoint at interval of 5 seconds
-  ^C (kill it)
-  dmtcp_restart ckpt_*.dmtcp
+
+        $ make tidy
+        $ dmtcp_launch -i5 test/frisbee # checkpoint at interval of 5 seconds
+        $ ^C (kill it)
+        $ dmtcp_restart ckpt_*.dmtcp
 
 ---
 #### Does the component have additional software dependencies (beyond compilers/MPI) that are not part of standard Linux distributions?
