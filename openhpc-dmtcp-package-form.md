@@ -36,7 +36,7 @@ DMTCP (Distributed MultiThreaded Checkpointing) transparently checkpoints a sing
 ---
 #### Latest stable version number
 
-DMTCP version 2.5.1
+DMTCP version 2.5.2
 
 ---
 #### Open-source license type
