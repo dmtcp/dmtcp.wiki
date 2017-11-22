@@ -50,10 +50,10 @@ This guide describes the process of doing an official release of DMTCP.
    Now you can download a tarball from the Releases page, and then re-upload it
    (both dmtcp-*.tar.gz and dmtcp-*.tar.gz.asc) back up to the Releases page.
    (Click the "Edit" link on the Releases page,
-   and github will allow you to upload the two files.)<br>
+   and github will allow you to upload the two files.)<br><br>
    _It's important to have our own tar ball uploaded, so that we can later
    measure the number of downloads.  Github does not measure the downloads from
-   the tag, itself.  To count the downloads, do:_
+   the tag, itself.  Later, if someone wants to count the downloads, they can do:_
 
         curl -s https://api.github.com/repos/dmtcp/dmtcp/releases -o dmtcp-stats.json
         jq '.[] | .tag_name + " " + "\(.assets[]| .name + " " + "\(.download_count)")"' dmtcp-stats.json
