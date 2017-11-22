@@ -48,7 +48,7 @@ This guide describes the process of doing an official release of DMTCP.
 1. The github Releases page will automatically show the release, because of the
    previously created tag.<br>
    Now you can download a tarball from the Releases page, and then re-upload it
-   (both dmtcp-*.tar.gz and dmtcp-*.tar.gz.asc) back up to the Releases page.
+   (both `dmtcp-*.tar.gz` and `dmtcp-*.tar.gz.asc`) back up to the Releases page.
    (Click the "Edit" link on the Releases page,
    and github will allow you to upload the two files.)<br><br>
    _It's important to have our own tar ball uploaded, so that we can later
