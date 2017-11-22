@@ -45,9 +45,16 @@ This guide describes the process of doing an official release of DMTCP.
 
 ## Creating the Release:
 
-1. Use github to generate a release from the previously created tag.<br>  _However, do NOT provide a tarball or zip file
-   on the github releases page.  Github does not allow us to measure the number of downloads.  Instead, add text directing
-   the user to go to the Sourceforge Downloads page._
+1. Use github to generate a release from the previously created tag.<br>
+   Then take the tarball and upload both dmtcp-*.tar.gz and dmtcp-*.tar.gz.asc
+   back up to the Releases page.  (Click the "Edit" link on the Releases page,
+   and github will allow you to upload the two files.)<br>
+   _It's important to have our own tar ball uploaded, so that we can later
+   measure the number of downloads.  Github does not measure the downloads from
+   the tag, itself.  To count the downloads, do:_
+
+        curl -s https://api.github.com/repos/dmtcp/dmtcp/releases -o dmtcp-stats.json
+        jq '.[] | .tag_name + " " + "\(.assets[]| .name + " " + "\(.download_count)")"' dmtcp-stats.json
 
 1. Share the tarball on SourceForge website (see [SourceForge release guide](http://sourceforge.net/p/forge/documentation/Release%20Files%20for%20Download/) for more information).  _Verify that the tarball on Sourceforge has the right name and that it unpacks with the right top-level directory._
 
