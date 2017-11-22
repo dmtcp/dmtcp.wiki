@@ -56,7 +56,8 @@ This guide describes the process of doing an official release of DMTCP.
    the tag, itself.  Later, if someone wants to count the downloads, they can do:_
 
         curl -s https://api.github.com/repos/dmtcp/dmtcp/releases -o dmtcp-stats.json
-        jq '.[] | .tag_name + " " + "\(.assets[]| .name + " " + "\(.download_count)")"' dmtcp-stats.json
+        jq '.[] | .tag_name + " " + "\(.assets[]| .name + " " + "\(.download_count)")"' \
+          dmtcp-stats.json
 
 1. Share the tarball on SourceForge website (see [SourceForge release guide](http://sourceforge.net/p/forge/documentation/Release%20Files%20for%20Download/) for more information).  _Verify that the tarball on Sourceforge has the right name and that it unpacks with the right top-level directory._
 
