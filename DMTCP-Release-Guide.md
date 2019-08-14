@@ -67,20 +67,20 @@ This guide describes the process of doing an official release of DMTCP.
 
 1. Update dmtcp.sourceforge.net/downloads.html to reflect the new release.
 
-## TODO: Preparing a Debian release
+## Preparing a Debian release
 Warning: This is work in progress, it might get rewritten... Last update Aug 14 2019
-Part 1.  Create the package by modifying the debian subdirectory according to the Debian package guidelines.
-Part 2.  Test the Debian package.
+### Part 1.  Create the package by modifying the debian subdirectory according to the Debian package guidelines.
+### Part 2.  Test the Debian package as follows:
 1. Create a container for Debian sid:
 
 docker pull yarikoptic/dmtcp-sid-dev
 
-that image was prepared using following Dockerfile:
+that image was prepared using the following Dockerfile:
 
-$> cat tmp/Dockerfile
+% cat tmp/Dockerfile
 FROM debian:sid
 
-# Enable deb-src, fetch sources, install build dependencies and some extra tools
+Enable deb-src, fetch sources, install build dependencies and some extra tools
 RUN sed -e 's,^deb ,deb-src ,g' /etc/apt/sources.list > /etc/apt/sources.list.d/sources.list \
    && apt-get update \
    && apt-get build-dep -y dmtcp \
@@ -91,12 +91,12 @@ RUN sed -e 's,^deb ,deb-src ,g' /etc/apt/sources.list > /etc/apt/sources.list.d/
 
 % cd dmtcp-2.6.0  # or wherever your source are
 % docker run -it --rm -v $PWD:/tmp/build yarikoptic/dmtcp-sid-dev
-# You have now mounted dmtcp-2.6.0 at /tmp/build inside the Docker container.
+#### You have now mounted dmtcp-2.6.0 at /tmp/build inside the Docker container.
 
 3. Test the Debian package:
 
 % debian/rules build
-# Other options in debian/rules exist to build the binary package, source package, etc.
+#### Other options in debian/rules exist to build the binary package, source package, etc.
 
 4. Send the tarball downstream, so that the Debian sponsor can submit the Debian package.
 
