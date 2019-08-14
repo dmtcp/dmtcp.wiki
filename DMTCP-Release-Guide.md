@@ -68,7 +68,7 @@ This guide describes the process of doing an official release of DMTCP.
 1. Update dmtcp.sourceforge.net/downloads.html to reflect the new release.
 
 ## Preparing a Debian release
-Warning: This is work in progress, it might get rewritten... Last update Aug 14 2019
+Warning: This is work in progress, it might get rewritten... Last updated Aug 14 2019
 ### Part 1.  Create the package by modifying the debian subdirectory according to the Debian package guidelines.
 ### Part 2.  Test the Debian package as follows:
 1. Create a container for Debian sid:
@@ -102,7 +102,8 @@ RUN sed -e 's,^deb ,deb-src ,g' /etc/apt/sources.list > /etc/apt/sources.list.d/
 
 
 ## TODO: Preparing a Fedora release
-Warning: This is work in progress, it might get rewritten... Last update Oct 12 2017
+Warning: This is work in progress, it might get rewritten... Last updated Oct 12 2017
+
 Part 1: Creating the package
 1. The easiest way is to have all of this done on a Fedora machine
 2. Download the required dmtcp tarball and unpack it somewhere. For example:
