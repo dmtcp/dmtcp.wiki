@@ -140,7 +140,7 @@ Part 1: Creating the package
 
         $ rpmbuild -ba dmtcp.spec
 
-After the build is finished, it should result in the following fedora packages at ~/rpmbuild/RPMS/x86_64 <br>
+    After the build is finished, it should result in the following fedora packages at ~/rpmbuild/RPMS/x86_64 :<br>
          dmtcp-2.5.1-0.fc26.x86_64.rpm <br>
          dmtcp-debuginfo-2.5.1-0.fc26.x86_64.rpm <br>
          dmtcp-devel-2.5.1-0.fc26.x86_64.rpm <br>
@@ -193,7 +193,7 @@ Part 2: Releasing the package to Fedora
     Even though your test machine has the package, the koji build machine
     might not have the package.]    
 
-    cd ~/rpmbuild<br>
+    cd \~/rpmbuild<br>
     rpmbuild -bs SPECS/dmtcp.spec<br>
     koji build --scratch f30 /home/fedora/pgrosu/rpmbuild/SRPMS/dmtcp-2.6.1~rc1-0.1.fc30.src.rpm<br>
 [ For cross-builds, see below. ]
