@@ -102,7 +102,7 @@ RUN sed -e 's,^deb ,deb-src ,g' /etc/apt/sources.list > /etc/apt/sources.list.d/
 
 
 ## Preparing a Fedora release
-Last updated Aug., 2020
+Last updated Aug. 12, 2020
 
 Let's look at this initially in overview.  Note that Fedora packages can eventually
 get inherited by Red Hat, and those packages can eventually get inherited
