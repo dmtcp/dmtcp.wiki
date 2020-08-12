@@ -101,36 +101,150 @@ RUN sed -e 's,^deb ,deb-src ,g' /etc/apt/sources.list > /etc/apt/sources.list.d/
 4. Send the tarball downstream, so that the Debian sponsor can submit the Debian package.
 
 
-## TODO: Preparing a Fedora release
-Warning: This is work in progress, it might get rewritten... Last updated Oct 12 2017
+## Preparing a Fedora release
+Last updated Aug., 2020
+
+Let's look at this initially in overview.  Note that Fedora packages can eventually
+get inherited by Red Hat, and those packages can eventually get inherited
+by CentOS.  You'll also see things like epel8 (distro for "CentOS 8").
+
+First, note that DMTCP has a fedora subdirectory, with a dmtcp.spec file inside.
+That dmtcp.spec file must be updated for the planned Fedora package.  Google for
+Fedora spec files for documentation.
+
+Second, you'll need a Fedora sponsor.  You'll do this by filing a "bug" at
+https://bugzilla.redhat.com/.  An example is:
+  https://bugzilla.redhat.com/show_bug.cgi?id=1856005
+(Bug 1856005 - Review Request: dmtcp - Checkpoint/Restart functionality for Linux processes).
+There will be a block:  FE-NEEDSPONSOR
+In this "bug report", you'll put up a proposed Fedora package for DMTCP.
+
+Third, you'll need a sponsor who can get you an account on a Fedora test machine,
+such as f30-test.fedorainfracloud.org.
+
+Now, let's get started.                                                                      
 
 Part 1: Creating the package
-1. The easiest way is to have all of this done on a Fedora machine
-2. Download the required dmtcp tarball and unpack it somewhere. For example:
+1. Download the required dmtcp tarball and unpack it somewhere. For example:
 
-        $ wget https://sourceforge.net/projects/dmtcp/files/2.5.1/dmtcp-2.5.1.tar.gz
-        $ tar xzf mtcp-2.5.1.tar.gz
+        $ wget https://sourceforge.net/projects/dmtcp/files/2.6.0/dmtcp-2.6.0.tar.gz
+        $ tar xzf mtcp-2.6.0.tar.gz
 
-
-3. make sure rpmbuild package is installed on the machine.
-4. Copy (create directories if necessary) the dmtcp tarball to ~/rpmbuild/SOURCES
-5. Enter the dmtcp/fedora directory (of the extracted tarball) and run:
+3. Make sure rpmbuild package is installed on the machine.  (If it's not there,
+   consider using a Fedora test machine with an account from your sponsor.
+4. You'll need to create an rpmbuild directory with various empty directories.  An easy
+    way is:  rpmbuild -bp dmtcp.spec   (and ignore any errors).
+    You will now see ~/rpmbuild (in your home directory).
+5. Copy dmtcp.spec to ~/rpmbuild/SPECS, and copy the dmtcp tarball to ~/rpmbuild/SOURCES.
+6. Copy the dmtcp/fedora/dmtcp.spec file (of the extracted tarball) to your local directory and run:
 
         $ rpmbuild -ba dmtcp.spec
-
-
 
 After the build is finished, it should result in the following fedora packages at ~/rpmbuild/RPMS/x86_64 <br>
          dmtcp-2.5.1-0.fc26.x86_64.rpm <br>
          dmtcp-debuginfo-2.5.1-0.fc26.x86_64.rpm <br>
-         dtcp-devel-2.5.1-0.fc26.x86_64.rpm <br>
+         dmtcp-devel-2.5.1-0.fc26.x86_64.rpm <br>
 
-6. If you need/want to change the package version, e.g. from 2.5.1 to 2.5.2, edit the dmtcp/fedora/dmtcp.spec and update the Version field to the new value (and create a PR on github for the commit). Make sure a tarball with the same version exists at ~/rpmbuild/SOURCES and repeat the above steps.
+You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc26.x86_64.src.rpm
+
+7. Edit the dmtcp.spec file as needed (e.g., package version, etc.), and copy back into dmtcp/fedora/dmtcp.spec, and re-tar the DMTCP tarball and copy back into ~/rpmbuild/SOURCES and repeat the above steps.  Note that it's a good idea to try `rpmlint dmtcp.spec` to check for errors.  If you want to add a comment using '#', then double the '%' character (e.g, `# Still need to change %%install.`).
 
 Part 2: Releasing the package to Fedora
 1. Create An account in the FAS (Fedora Account system)
+2. Connect to a test server.<br>
+    # Choose virtual machine from among the available test servers, and 'ssh':<br>
+    # https://fedoraproject.org/wiki/Test_Machine_Resources_For_Package_Maintainers<br>
+    ssh -i fedora_test_server_id_rsa_private_key USERNAME@f31-test.fedorainfracloud.org
+
+2. Once logged in run the following commands to ensure the build environment is complete:<br>
+    sudo dnf -y install fedora-packager<br>
+    sudo dnf -y install wget<br>
+    sudo dnf -y install python3<br>
+    sudo dnf -y groupinstall 'Development Tools'<br>
+    sudo dnf -y install gcc-c++
+
+3. Type the following commands for the Fedora Account System:
+
+    echo "pgrosu" > ~/.fedora.upn<br>
+    cat ~/.fedora.upn<br>
+    cd ~
+
+4. Copy your dmtcp.spec and dmtcp-*.tar.gz file to the Fedora test machine.
+
+    scp -i fedora_test_server_id_rsa_private_key dmtcp.spec dmtcp-VERSION.tar.gz USERNAME@f31-test.fedorainfracloud.org:<br>
+    Use 'rpmbuild' as before, to create a source rpm file.
+    (As a shortcut, you could do 'rpmbuild -bs' to build only the source RPM.)
+
+5. Get a ticket for koji: use the following command in a Terminal:<br>
+   The domain is case-sensitive, so keep FEDORAPROJECT.ORG upper case.<br>
+   Use same password as to ssh to the test machine.<br>
+   kinit USERNAME@FEDORAPROJECT.ORG  
+
+6. List available distributions to mock build on.<br>
+     koji list-targets  
+
+7.  Last path is output of rpmbuild above, containing the SRPMS directory.
+    f30 was chosen from output of 'koji list-targets'; can cross-build
+    to different release.  The 'rpmbuild -bs' will populate the SRPMS dir.
+    [Note that f30 and fc30 both occur below, and must correspond.]
+    [Save yourself some time here, and verify that dmtcp.spec includes
+    all dependencies, such as gcc-c++.  The package name is discoverable
+    with commands like:  sudo yum install /usr/bin/g++
+    Even though your test machine has the package, the koji build machine
+    might not have the package.]    
+
+    cd ~/rpmbuild<br>
+    rpmbuild -bs SPECS/dmtcp.spec<br>
+    koji build --scratch f30 /home/fedora/pgrosu/rpmbuild/SRPMS/dmtcp-2.6.1~rc1-0.1.fc30.src.rpm<br>
+[ For cross-builds, see below. ]
+[For cross-platform, note that we can replace the target 'f30' by something
+else like 'epel7'.  I'm not sure if we first need to use rpmbuild to build
+a different .src.rpm for epel7 instead of 'fc30'.  We can try using
+rpmbuild -bs --target x86_64_epel7-linux SPECS/dmtcp.spec
+But when I try that, the .src.rpm is not different from no target. ]
+
+8. The previous command will display "Task Info:" or a "Created task:"
+    and a URL.  Go to the URL (which looks like the example, below).
+      https://koji.fedoraproject.org/koji/taskinfo?taskID=39544356
+
+9.  Wait until the URL tab completes.  Look for each red-colored architecture under "Descendants: build".
+     For each architecture, click on it, and click on _every_ phase, and check
+     each reported error locally.
+     Update the dmtcp tarball, and begin again from the top.   
+
+10.  Apply 'rpmlint -i' to dmtcp.spec and to the source rpm in SRPMS
+      https://jfearn.fedorapeople.org/fdocs/en-US/Fedora_Draft_Documentation/0.1/html/Packagers_Guide/sect-Packagers_Guide-Testing_a_Package.html<br>
+     Also see: https://fedoraproject.org/wiki/Common_Rpmlint_issues
+     Pay special attention to the "Source0" field in dmtcp.spec.
+    It must now point to an actual tarball  for the dmtcp release,
+    with an up-to-date dmtcp.spec
+    [ Use one tarball, and extract dmtcp.spec and create source rpm from common tarball.
+    Otherwise, you get false errrors from rpmlint (probably due to timestamps). ]  
+
+Part 3:  More on getting a sponsor.  (But updating a new package should be easier after that.)<br>
+1. Place dmtcp.spec and source rpm in any public place (e.g., on university web).
+This will be the input to the Fedora review.
+
+2. Run fedora-review
+   [ For details, see file in this directory:  "Fedora Review Instructions.txt"
+   But the essence is to prepare and run the fedora-review command, below. ]
+   /usr/bin/fedora-review --rpm-spec -n rpmbuild/SRPMS/dmtcp-2.6.1~rc1-0.1.fc31.src.rpm
+   See: https://www.systutorials.com/docs/linux/man/1-fedora-review/
+   You will be creating a bugzilla report at https://bugzilla.redhat.com, and you will
+   label it as "Review Request: DMTCP".
+   [ Usage: man fedora-review]
+   Go back to Step 13 with a new tarball with the fixes.
+
+3. Review process (FILL IN) (if no sponsor available; to be assigned a sponsor)
+    [ A single review will recognize your package for all Fedora distro:
+    (e.g., Fedora 30, Fedora 31, EPEL7 (CentOS 7), EPEL8 (CentOS 8)) ]
+
+4. fedpkg (FILL IN) (once sponsored) (using Fedora git site)
+    [ For a cross-build, could go to f31 or epel7, and do:
+     fedpkg --release epel8 build --scratch --srpm   ]  
+
 ## TODO: Preparing an OpenSUSE release
-1. Install the rpm-build package on the suse machine: 
+1. Install the rpm-build package on the suse machine:<br>
 
         $ sudo zypper install rpm-build
 
