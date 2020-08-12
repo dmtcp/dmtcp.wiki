@@ -130,7 +130,7 @@ machine or container.  You can choose a koji machine architecture (e.g., x86-64,
 
 Now, let's get started.                                                                      
 
-Part 1: Creating the package
+### Part 1: Creating the package
 1. Download the required dmtcp tarball and unpack it somewhere. For example:
 
         $ wget https://sourceforge.net/projects/dmtcp/files/2.6.0/dmtcp-2.6.0.tar.gz
@@ -155,7 +155,7 @@ You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc2
 
 7. Edit the dmtcp.spec file as needed (e.g., package version, etc.), and copy back into dmtcp/fedora/dmtcp.spec, and re-tar the DMTCP tarball and copy back into ~/rpmbuild/SOURCES and repeat the above steps.  Note that it's a good idea to try `rpmlint dmtcp.spec` to check for errors.  If you want to add a comment using '#', then double the '%' character (e.g, `# Still need to change %%install.`).
 
-Part 2: Releasing the package to Fedora
+### Part 2: Releasing the package to Fedora
 1. Create An account in the FAS (Fedora Account system)
 2. Connect to a test server.<br>
     \# Choose virtual machine from among the available test servers, and 'ssh':<br>
@@ -227,7 +227,7 @@ But when I try that, the .src.rpm is not different from no target. ]
     [ Use one tarball, and extract dmtcp.spec and create source rpm from common tarball.
     Otherwise, you get false errrors from rpmlint (probably due to timestamps). ]  
 
-Part 3:  More on getting a sponsor.  (But updating a new package should be easier after that.)<br>
+### Part 3:  More on getting a sponsor.  (But updating a new package should be easier after that.)<br>
 1. Place dmtcp.spec and source rpm in any public place (e.g., on university web).
 This will be the input to the Fedora review.
 
