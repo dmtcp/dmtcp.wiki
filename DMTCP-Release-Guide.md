@@ -152,8 +152,8 @@ You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc2
 Part 2: Releasing the package to Fedora
 1. Create An account in the FAS (Fedora Account system)
 2. Connect to a test server.<br>
-    # Choose virtual machine from among the available test servers, and 'ssh':<br>
-    # https://fedoraproject.org/wiki/Test_Machine_Resources_For_Package_Maintainers<br>
+    \# Choose virtual machine from among the available test servers, and 'ssh':<br>
+    \# https://fedoraproject.org/wiki/Test_Machine_Resources_For_Package_Maintainers<br>
     ssh -i fedora_test_server_id_rsa_private_key USERNAME@f31-test.fedorainfracloud.org
 
 2. Once logged in run the following commands to ensure the build environment is complete:<br>
