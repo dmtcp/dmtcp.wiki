@@ -122,6 +122,12 @@ In this "bug report", you'll put up a proposed Fedora package for DMTCP.
 Third, you'll need a sponsor who can get you an account on a Fedora test machine,
 such as f30-test.fedorainfracloud.org.
 
+Fourth, you'll update the dmtcp.spec file and maybe DMTCP locally.  You'll then
+copy everything to a Fedora test machine, and build a package (.rpm file) and a source
+package (.src.rpm file).  Finally, from the Fedora test machine, you'll use 'koji'
+with the source rpm package, in order to emulate a build of the package on a virtual
+machine or container.  You can choose a koji machine architecture (e.g., x86-64, aarch64, etc).
+
 Now, let's get started.                                                                      
 
 Part 1: Creating the package
