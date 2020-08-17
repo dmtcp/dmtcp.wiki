@@ -102,7 +102,7 @@ RUN sed -e 's,^deb ,deb-src ,g' /etc/apt/sources.list > /etc/apt/sources.list.d/
 
 
 ## Preparing a Fedora release
-Last updated Aug. 12, 2020
+Last updated Aug. 17, 2020
 
 Let's look at this initially in overview.  Note that Fedora packages can eventually
 get inherited by Red Hat, and those packages can eventually get inherited
@@ -122,8 +122,9 @@ In this "bug report", you'll put up a proposed Fedora package for DMTCP.
 Third, you'll need a sponsor who can get you an account on a Fedora test machine,
 such as f30-test.fedorainfracloud.org.
 
-Fourth, you'll update the dmtcp.spec file and maybe DMTCP locally.  You'll then
-copy everything to a Fedora test machine, and build a package (.rpm file) and a source
+Fourth, you'll update the dmtcp.spec file and maybe DMTCP locally.  You'll copy that into
+the fedora subdirectory of DMTCP and do 'make distclean' before creating the tarball.
+You'll then copy everything to a Fedora test machine, and build a package (.rpm file) and a source
 package (.src.rpm file).  Finally, from the Fedora test machine, you'll use 'koji'
 with the source rpm package, in order to emulate a build of the package on a virtual
 machine or container.  You can choose a koji machine architecture (e.g., x86-64, aarch64, etc).
@@ -131,7 +132,8 @@ machine or container.  You can choose a koji machine architecture (e.g., x86-64,
 Now, let's get started.                                                                      
 
 ### Part 1: Creating the package
-1. Download the required dmtcp tarball and unpack it somewhere. For example:
+1. Download the required dmtcp tarball and unpack it somewhere. (Or locally create a tarball
+   with the correct dmtcp.spec, and after doing `make distclean`.  An example of downloading is:
 
         $ wget https://sourceforge.net/projects/dmtcp/files/2.6.0/dmtcp-2.6.0.tar.gz
         $ tar xzf mtcp-2.6.0.tar.gz
