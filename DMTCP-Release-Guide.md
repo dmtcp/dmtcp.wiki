@@ -162,34 +162,39 @@ You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc2
     \# https://fedoraproject.org/wiki/Test_Machine_Resources_For_Package_Maintainers<br>
     ssh -i fedora_test_server_id_rsa_private_key USERNAME@f31-test.fedorainfracloud.org
 
-2. Once logged in run the following commands to ensure the build environment is complete:<br>
+3. Once logged in run the following commands to ensure the build environment is complete:<br>
     sudo dnf -y install fedora-packager<br>
     sudo dnf -y install wget<br>
     sudo dnf -y install python3<br>
     sudo dnf -y groupinstall 'Development Tools'<br>
     sudo dnf -y install gcc-c++
+    [ On older Fedora/CentOS, you may have to use 'yum' instead of 'dnf'. ]
 
-3. Type the following commands for the Fedora Account System:
+4. Type the following commands for the Fedora Account System:
 
     echo "pgrosu" > ~/.fedora.upn<br>
     cat ~/.fedora.upn<br>
     cd ~
 
-4. Copy your dmtcp.spec and dmtcp-*.tar.gz file to the Fedora test machine.
+5. Copy your dmtcp.spec and dmtcp-*.tar.gz file to the Fedora test machine.
 
     scp -i fedora_test_server_id_rsa_private_key dmtcp.spec dmtcp-VERSION.tar.gz USERNAME@f31-test.fedorainfracloud.org:<br>
     Use 'rpmbuild' as before, to create a source rpm file.
     (As a shortcut, you could do 'rpmbuild -bs' to build only the source RPM.)
 
-5. Get a ticket for koji: use the following command in a Terminal:<br>
-   The domain is case-sensitive, so keep FEDORAPROJECT.ORG upper case.<br>
-   Use same password as to ssh to the test machine.<br>
-   kinit USERNAME@FEDORAPROJECT.ORG  
+6.  You can optionally test natively on the Fedora test machine:<br>
+    mock rpmbuild/SRPMS/dmtcp-2.6.1~rc1-0.1.fc30.src.rpm
 
-6. List available distributions to mock build on.<br>
-     koji list-targets  
+7. Or else, you can do cross-builds on other architectures, using koji.<br>
+  a.  Get a ticket for koji: use the following kinit command in a Terminal.
+      The domain is case-sensitive, so keep FEDORAPROJECT.ORG upper case.
+      Use same password as to ssh to the test machine.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp; kinit USERNAME@FEDORAPROJECT.ORG<br>
+  b.  List available distributions to mock build on.<br>
+      &nbsp;&nbsp;&nbsp;&nbsp; koji list-targets  
 
-7.  Last path is output of rpmbuild above, containing the SRPMS directory.
+8.  Now that you have a koji token, the lines below show the use of 'koji build'.
+    The filename is the output of rpmbuild (from above), containing the SRPMS directory.
     f30 was chosen from output of 'koji list-targets'; can cross-build
     to different release.  The 'rpmbuild -bs' will populate the SRPMS dir.
     [Note that f30 and fc30 both occur below, and must correspond.]
@@ -199,9 +204,8 @@ You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc2
     Even though your test machine has the package, the koji build machine
     might not have the package.]    
 
-    cd \~/rpmbuild<br>
-    rpmbuild -bs SPECS/dmtcp.spec<br>
-    koji build --scratch f30 /home/fedora/pgrosu/rpmbuild/SRPMS/dmtcp-2.6.1~rc1-0.1.fc30.src.rpm<br>
+    rpmbuild -bs rpmbuild/SPECS/dmtcp.spec<br>
+    koji build --scratch f30 /home/fedora/USER/rpmbuild/SRPMS/dmtcp-2.6.1~rc1-0.1.fc30.src.rpm<br>
 [ For cross-builds, see below. ]
 [For cross-platform, note that we can replace the target 'f30' by something
 else like 'epel7'.  I'm not sure if we first need to use rpmbuild to build
@@ -209,16 +213,16 @@ a different .src.rpm for epel7 instead of 'fc30'.  We can try using
 rpmbuild -bs --target x86_64_epel7-linux SPECS/dmtcp.spec
 But when I try that, the .src.rpm is not different from no target. ]
 
-8. The previous command will display "Task Info:" or a "Created task:"
+9. The previous command will display "Task Info:" or a "Created task:"
     and a URL.  Go to the URL (which looks like the example, below).
       https://koji.fedoraproject.org/koji/taskinfo?taskID=39544356
 
-9.  Wait until the URL tab completes.  Look for each red-colored architecture under "Descendants: build".
+10.  Wait until the URL tab completes.  Look for each red-colored architecture under "Descendants: build".
      For each architecture, click on it, and click on _every_ phase, and check
      each reported error locally.
      Update the dmtcp tarball, and begin again from the top.   
 
-10.  Apply 'rpmlint -i' to dmtcp.spec and to the source rpm in SRPMS
+11.  Apply 'rpmlint -i' to dmtcp.spec and to the source rpm in SRPMS
       https://jfearn.fedorapeople.org/fdocs/en-US/Fedora_Draft_Documentation/0.1/html/Packagers_Guide/sect-Packagers_Guide-Testing_a_Package.html<br>
      Also see: https://fedoraproject.org/wiki/Common_Rpmlint_issues
      Pay special attention to the "Source0" field in dmtcp.spec.
