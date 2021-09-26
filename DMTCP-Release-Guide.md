@@ -154,9 +154,10 @@ Now, let's get started.
 And you will eventually have to validate the 'Source0:' field, where the
 "upstream" tarball is stored.  We currently save it at sourceforge.
 Verify that the Source0 URL is valid, so that you can place the final
-tarball at that location. 
+tarball at that location.
+
 5. Copy dmtcp.spec to ~/rpmbuild/SPECS, and copy the dmtcp tarball to ~/rpmbuild/SOURCES.
-5. Copy the dmtcp/fedora/dmtcp.spec file (of the extracted tarball) to your local directory and run:
+6. Copy the dmtcp/fedora/dmtcp.spec file (of the extracted tarball) to your local directory and run:
 
         $ rpmbuild -ba dmtcp.spec
 
@@ -167,7 +168,7 @@ tarball at that location.
 
 You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc26.x86_64.src.rpm
 
-6. Edit the dmtcp.spec file as needed (e.g., package version, etc.), and copy back into dmtcp/fedora/dmtcp.spec, and re-tar the DMTCP tarball and copy back into ~/rpmbuild/SOURCES and repeat the above steps.  Note that it's a good idea to try `rpmlint dmtcp.spec` to check for errors.  If you want to add a comment using '#', then double the '%' character (e.g, `# Still need to change %%install.`).
+7. Edit the dmtcp.spec file as needed (e.g., package version, etc.), and copy back into dmtcp/fedora/dmtcp.spec, and re-tar the DMTCP tarball and copy back into ~/rpmbuild/SOURCES and repeat the above steps.  Note that it's a good idea to try `rpmlint dmtcp.spec` to check for errors.  If you want to add a comment using '#', then double the '%' character (e.g, `# Still need to change %%install.`).
 
 ### Part 2: Releasing the package to Fedora
 1. Create An account in the FAS (Fedora Account system)
