@@ -251,7 +251,7 @@ But when I try that, the .src.rpm is not different from no target. ]
 
 ### Part 3:  More on getting a sponsor.  (But updating a new package should be easier after that.)<br>
 0. If you have already been sponsored, go to https://docs.fedoraproject.org/en-US/package-maintainers/Package_Maintenance_Guide/#typical_fedpkg_session
-   and follow those instructions.  (Note that 'fedpkg' is built on top of 'git'.  You are creating a git repo with each branch for a different Fedora release.)
+   and follow those instructions.  (Note that 'fedpkg' is built on top of 'git'.  You are creating a git repo with each branch for a different Fedora release.)  After that, do the actual package update:  https://docs.fedoraproject.org/en-US/package-maintainers/Package_Update_Guide/
 
 1. Place dmtcp.spec and source rpm in any public place (e.g., on university web).
 This will be the input to the Fedora review.
