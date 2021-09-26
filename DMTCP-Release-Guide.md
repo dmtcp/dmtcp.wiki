@@ -138,7 +138,7 @@ Now, let's get started.
         $ wget https://sourceforge.net/projects/dmtcp/files/2.6.0/dmtcp-2.6.0.tar.gz
         $ tar xzf mtcp-2.6.0.tar.gz
 
-2. Make sure rpmbuild package is installed on the machine.  (If it's not there,
+2. Make sure the rpmbuild package is installed on the machine.  (If it's not there,
    consider using a Fedora test machine with an account from your sponsor.
 3. You'll need to create an rpmbuild directory with various empty directories.  An easy
     way is:
@@ -146,7 +146,16 @@ Now, let's get started.
         $ rm -rf rpmbuild && rpmdev-setuptree
 
     You will now see ~/rpmbuild (in your home directory).
-4. Copy dmtcp.spec to ~/rpmbuild/SPECS, and copy the dmtcp tarball to ~/rpmbuild/SOURCES.
+4. Edit the dmtcp.spec file on your home machine by updating the "Version:" field at the top to 2.6.1\~rc1 -- later we will add comments to the changelog section at the bottom of the file after all the tests pass.  Below is an example:
+                                                                                    
+        # Assuming $VERSION has the value 2.6.1~rc1, we set:
+        Version:        2.6.1~rc1
+
+And you will eventually have to validate the 'Source0:' field, where the
+"upstream" tarball is stored.  We currently save it at sourceforge.
+Verify that the Source0 URL is valid, so that you can place the final
+tarball at that location. 
+5. Copy dmtcp.spec to ~/rpmbuild/SPECS, and copy the dmtcp tarball to ~/rpmbuild/SOURCES.
 5. Copy the dmtcp/fedora/dmtcp.spec file (of the extracted tarball) to your local directory and run:
 
         $ rpmbuild -ba dmtcp.spec
