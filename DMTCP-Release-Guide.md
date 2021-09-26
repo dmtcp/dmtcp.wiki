@@ -138,13 +138,16 @@ Now, let's get started.
         $ wget https://sourceforge.net/projects/dmtcp/files/2.6.0/dmtcp-2.6.0.tar.gz
         $ tar xzf mtcp-2.6.0.tar.gz
 
-3. Make sure rpmbuild package is installed on the machine.  (If it's not there,
+2. Make sure rpmbuild package is installed on the machine.  (If it's not there,
    consider using a Fedora test machine with an account from your sponsor.
-4. You'll need to create an rpmbuild directory with various empty directories.  An easy
-    way is:  rpmbuild -bp dmtcp.spec   (and ignore any errors).
+3. You'll need to create an rpmbuild directory with various empty directories.  An easy
+    way is:
+
+        $ rm -rf rpmbuild && rpmdev-setuptree
+
     You will now see ~/rpmbuild (in your home directory).
-5. Copy dmtcp.spec to ~/rpmbuild/SPECS, and copy the dmtcp tarball to ~/rpmbuild/SOURCES.
-6. Copy the dmtcp/fedora/dmtcp.spec file (of the extracted tarball) to your local directory and run:
+4. Copy dmtcp.spec to ~/rpmbuild/SPECS, and copy the dmtcp tarball to ~/rpmbuild/SOURCES.
+5. Copy the dmtcp/fedora/dmtcp.spec file (of the extracted tarball) to your local directory and run:
 
         $ rpmbuild -ba dmtcp.spec
 
@@ -155,7 +158,7 @@ Now, let's get started.
 
 You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc26.x86_64.src.rpm
 
-7. Edit the dmtcp.spec file as needed (e.g., package version, etc.), and copy back into dmtcp/fedora/dmtcp.spec, and re-tar the DMTCP tarball and copy back into ~/rpmbuild/SOURCES and repeat the above steps.  Note that it's a good idea to try `rpmlint dmtcp.spec` to check for errors.  If you want to add a comment using '#', then double the '%' character (e.g, `# Still need to change %%install.`).
+6. Edit the dmtcp.spec file as needed (e.g., package version, etc.), and copy back into dmtcp/fedora/dmtcp.spec, and re-tar the DMTCP tarball and copy back into ~/rpmbuild/SOURCES and repeat the above steps.  Note that it's a good idea to try `rpmlint dmtcp.spec` to check for errors.  If you want to add a comment using '#', then double the '%' character (e.g, `# Still need to change %%install.`).
 
 ### Part 2: Releasing the package to Fedora
 1. Create An account in the FAS (Fedora Account system)
