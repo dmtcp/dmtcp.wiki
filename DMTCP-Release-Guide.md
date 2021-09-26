@@ -166,7 +166,10 @@ tarball at that location.
          dmtcp-debuginfo-2.5.1-0.fc26.x86_64.rpm <br>
          dmtcp-devel-2.5.1-0.fc26.x86_64.rpm <br>
 
-You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc26.x86_64.src.rpm
+    You should also have a source package:  ~/rpmbuild/SRPMS/dmtcp-devel-2.5.1-0.fc26.x86_64.src.rpm
+
+    If you already know that the tests pass and the rpm is correct, then simply build the source rpm (needed for the next steps):<br>
+        rpmbuild -ba dmtcp.spec
 
 7. Edit the dmtcp.spec file as needed (e.g., package version, etc.), and copy back into dmtcp/fedora/dmtcp.spec, and re-tar the DMTCP tarball and copy back into ~/rpmbuild/SOURCES and repeat the above steps.  Note that it's a good idea to try `rpmlint dmtcp.spec` to check for errors.  If you want to add a comment using '#', then double the '%' character (e.g, `# Still need to change %%install.`).
 
@@ -244,9 +247,12 @@ But when I try that, the .src.rpm is not different from no target. ]
     It must now point to an actual tarball  for the dmtcp release,
     with an up-to-date dmtcp.spec
     [ Use one tarball, and extract dmtcp.spec and create source rpm from common tarball.
-    Otherwise, you get false errrors from rpmlint (probably due to timestamps). ]  
+    Otherwise, you get false errors from rpmlint (probably due to timestamps). ]  
 
 ### Part 3:  More on getting a sponsor.  (But updating a new package should be easier after that.)<br>
+0. If you have already been sponsored, go to https://docs.fedoraproject.org/en-US/package-maintainers/Package_Maintenance_Guide/#typical_fedpkg_session
+   and follow those instructions.  (Note that 'fedpkg' is built on top of 'git'.  You are creating a git repo with each branch for a different Fedora release.)
+
 1. Place dmtcp.spec and source rpm in any public place (e.g., on university web).
 This will be the input to the Fedora review.
 
@@ -264,7 +270,7 @@ This will be the input to the Fedora review.
     [ A single review will recognize your package for all Fedora distro:
     (e.g., Fedora 30, Fedora 31, EPEL7 (CentOS 7), EPEL8 (CentOS 8)) ]
 
-4. fedpkg (FILL IN) (once sponsored) (using Fedora git site)
+4. fedpkg (FILL IN) (once sponsored:  see also step 0, above) (using Fedora git site)
     [ For a cross-build, could go to f31 or epel7, and do:
      fedpkg --release epel8 build --scratch --srpm   ]  
 
